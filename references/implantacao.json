@@ -1,0 +1,153 @@
+{
+  "entrada": [
+    "fim_de_semana",
+    "hora_cos",
+    "hora_sin",
+    "log_distancia",
+    "log_duracao"
+  ],
+  "perfil": [
+    "member_casual",
+    "start_lat",
+    "start_lng",
+    "rideable_type",
+    "duracao_min"
+  ],
+  "exemplos": [],
+  "corte_fronteira": 0.9,
+  "forma": "Uma aplicação Streamlit local (`uv run invoke app`) que classifica registros novos com o modelo aprovado na fase 5. Foi escolhida porque roda sem servidor nem serviço externo e lê direto os arquivos que os notebooks gravam: o que o notebook confere é o que a aplicação usa.",
+  "entregas": [
+    {
+      "entrega": "Segmento de um registro novo",
+      "consumidor": "Operações / rebalanceamento",
+      "meio": "aplicação, aba *Classificar um registro*",
+      "frequencia": "sob demanda"
+    },
+    {
+      "entrega": "Base classificada em lote",
+      "consumidor": "Operações (rotas dos caminhões), Marketing/CRM (estações-alvo) e Expansão (mapa de uso)",
+      "meio": "aplicação, aba *Classificação em lote* (CSV)",
+      "frequencia": "a cada carga"
+    },
+    {
+      "entrega": "Lista de registros de fronteira para revisão",
+      "consumidor": "Analista de dados da operação",
+      "meio": "coluna `revisar` do lote classificado",
+      "frequencia": "a cada carga"
+    },
+    {
+      "entrega": "Monitoramento de desvio (PSI)",
+      "consumidor": "Analista de dados da operação",
+      "meio": "aba *Classificação em lote* e notebook 06",
+      "frequencia": "mensal"
+    },
+    {
+      "entrega": "Relatório final",
+      "consumidor": "Diretorias de Operações, Marketing e Expansão",
+      "meio": "`reports/relatorio-final.md`",
+      "frequencia": "por versão"
+    }
+  ],
+  "gatilho": "Execução manual: a cada base nova, rodar os notebooks 02 a 06 (`uv run invoke notebooks`). A aplicação relê os artefatos sozinha quando o 06 os regrava. Os artefatos ficam em `models/`.",
+  "falha": "Quando algo falha, quem é acionado: o analista de dados da operação, que avisa Operações e Marketing. Enquanto o problema não é resolvido, a classificação vigente permanece e as rotas de rebalanceamento voltam ao plano anterior; no lote, a linha com erro sai sem segmento e com o motivo, sem derrubar as outras.",
+  "janelas": [
+    {
+      "janela": "Sombra",
+      "periodo": "D+0 a D+30",
+      "escopo": "Todos os registros classificados; **nenhuma ação muda**",
+      "criterio": "100% dos registros classificados · corte de fronteira calibrado · zero rejeições sem motivo",
+      "retorno": "Nada a desfazer: nenhuma ação foi tomada"
+    },
+    {
+      "janela": "Piloto dirigido",
+      "periodo": "D+31 a D+90",
+      "escopo": "Rebalanceamento dirigido pelos usos de deslocamento (manhã e fim da tarde em dia útil) nas 20 estações de maior saldo; campanha de assinatura só nas estações com mais casuais em usos de membro. Apenas fora da fronteira",
+      "criterio": "métrica de negócio capturada · nenhum registro de fronteira com ação automática",
+      "retorno": "Suspender a ação; a classificação continua em sombra"
+    },
+    {
+      "janela": "Operação plena",
+      "periodo": "D+91 em diante",
+      "escopo": "Todos os segmentos com ação própria",
+      "criterio": "gatilhos do monitoramento ativos · primeira leitura de desvio publicada",
+      "retorno": "Voltar à janela 2"
+    }
+  ],
+  "prerequisitos": [
+    {
+      "texto": "cada segmento ter uma ação e uma métrica de negócio definidas com a área de negócio",
+      "feito": false
+    },
+    {
+      "texto": "o corte de fronteira estar calibrado contra o volume que a equipe consegue revisar",
+      "feito": false
+    }
+  ],
+  "monitoramento": [
+    {
+      "id": "psi",
+      "indicador": "Desvio de distribuição dos atributos (PSI)",
+      "como": "aba Classificação em lote da aplicação: PSI de cada atributo contra models/linha_de_base.json",
+      "periodicidade": "mensal",
+      "gatilho": "PSI ≥ 0,25 em qualquer atributo, ou ≥ 0,1 em três",
+      "acao": "investigar a origem; se o desvio for real, reciclar o modelo",
+      "responsavel": "Analista de dados da operação"
+    },
+    {
+      "id": "composicao",
+      "indicador": "Composição dos segmentos",
+      "como": "a fatia de cada segmento nos registros classificados",
+      "periodicidade": "mensal",
+      "gatilho": "variação ≥ 10 p.p. em qualquer segmento",
+      "acao": "revisar os perfis com a área de negócio",
+      "responsavel": "Analista de dados + Operações"
+    },
+    {
+      "id": "fronteira",
+      "indicador": "Registros de fronteira",
+      "como": "% de registros com razão de fronteira acima do corte (coluna revisar)",
+      "periodicidade": "a cada carga",
+      "gatilho": "acima do volume que a equipe consegue revisar à mão",
+      "acao": "recalibrar o corte ou reciclar",
+      "responsavel": "Analista de dados da operação"
+    },
+    {
+      "id": "silhueta",
+      "indicador": "Coesão dos segmentos (silhueta)",
+      "como": "silhueta dos registros novos com os segmentos atribuídos",
+      "periodicidade": "trimestral",
+      "gatilho": "queda de mais de 20% contra a linha de base, por dois trimestres seguidos",
+      "acao": "reciclar o modelo (seção Retreinamento)",
+      "responsavel": "Analista de dados da operação"
+    },
+    {
+      "id": "volume",
+      "indicador": "Volume e integridade da carga",
+      "como": "registros recebidos e rejeitados (linhas sem segmento, com o motivo)",
+      "periodicidade": "a cada carga",
+      "gatilho": "queda > 30% no volume ou rejeição > 5% dos registros",
+      "acao": "verificar a origem dos dados",
+      "responsavel": "Engenharia de dados"
+    },
+    {
+      "id": "efeito",
+      "indicador": "Efeito no negócio",
+      "como": "a métrica de negócio de cada segmento, a dos critérios de sucesso",
+      "periodicidade": "trimestral",
+      "gatilho": "meta não atingida em dois trimestres seguidos",
+      "acao": "revisar a ação, não o modelo: o agrupamento pode estar certo e a política, errada",
+      "responsavel": "Operações (estações vazias/cheias) e Marketing (conversão)"
+    }
+  ],
+  "retreino": {
+    "quando": "semestralmente, ou a cada 10% de registros novos, ou quando um gatilho do monitoramento disparar",
+    "ari_alto": 0.9,
+    "ari_baixo": 0.75
+  },
+  "relatorio": "reports/relatorio-final.md",
+  "apresentacao": "",
+  "app": {
+    "gerar": true,
+    "titulo": "Tipos de uso da Citi Bike"
+  }
+}

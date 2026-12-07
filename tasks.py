@@ -48,3 +48,41 @@ def fmt(c):
 def test(c):
     """Executa a suíte de testes com o pytest."""
     c.run("pytest")
+
+
+@task
+def notebooks(c):
+    """Executa os notebooks na ordem e grava as versões com saída em reports/notebooks."""
+    c.run("python -m src.utils.executar_notebooks")
+
+
+@task
+def limpar(c):
+    """Remove os artefatos gerados, preservando a camada bruta em data/raw."""
+    import glob
+    import os
+    import shutil
+
+    alvos = [
+        "data/processed/*.parquet",
+        "models/*.joblib",
+        "models/*.pkl",
+        "reports/figures",
+        "reports/tables",
+        "reports/notebooks",
+        "docs/imagens/evidencias",
+        "site",
+    ]
+    for alvo in alvos:
+        for caminho in glob.glob(alvo):
+            if os.path.isdir(caminho):
+                shutil.rmtree(caminho, ignore_errors=True)
+            else:
+                os.remove(caminho)
+    print("Artefatos removidos. Reconstrua com: uv run invoke notebooks")
+
+
+@task
+def ingestao(c):
+    """CRISP-DM 2.1 — Baixa e confere as fontes e grava o manifesto em data/raw."""
+    c.run("python -m src.data.ingestao")

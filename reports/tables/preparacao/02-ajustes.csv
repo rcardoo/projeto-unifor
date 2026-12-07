@@ -1,0 +1,7 @@
+ajuste;linhas_removidas;colunas_removidas;celulas_alteradas
+1. started_at em data;0;0;1000000
+2. ended_at em data;0;0;1000000
+3. Remover viagens sem origem ou sem destino;3877;0;0
+4. Duração da viagem em minutos;0;0;0
+5. Remover viagens inválidas ou fora do período;1752;0;0
+6. Variáveis de uso: quando, quanto e como;0;0;0

@@ -1,0 +1,9 @@
+id;critério;meta;obtido;atende;crítico;objetivo
+segmentos;Segmentos operáveis;3 a 8;8;True;True;1
+menor;Menor segmento;≥ 3% da base;8,9%;True;True;1
+valor;member_casual = member distingue os segmentos;razão ≥ 1,3 e p < 0,05;1,52 (p ≈ 0);True;True;2
+classificavel;Registro novo classificável;acurácia ≥ 85%;99,6%;True;True;1
+silhueta;Separação dos grupos;silhueta ≥ 0,25;0,274;True;True;1
+cobertura;Cobertura da base;100% com segmento;100,0%;True;False;1
+maior;Maior segmento;≤ 50% da base;16,5%;True;False;3
+estabilidade;Segmentos estáveis;ARI ≥ 0,80 em 5 reamostragens;0,923;True;True;1

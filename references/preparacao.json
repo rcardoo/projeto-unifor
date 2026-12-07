@@ -1,0 +1,29 @@
+{
+  "entrada": "data/processed/202305-citibike-tripdata_1_tratado.csv",
+  "saida": "data/processed/202305-citibike-tripdata_1_preparada.csv",
+  "numericas": "padronizar",
+  "ordinais": "minmax",
+  "max_categorias": null,
+  "temporais": "fora",
+  "remover": [
+    "rideable_type",
+    "start_lat",
+    "start_lng",
+    "end_lat",
+    "end_lng"
+  ],
+  "novas": {
+    "fim_de_semana": "numerica",
+    "hora_sin": "numerica",
+    "hora_cos": "numerica",
+    "log_duracao": "numerica",
+    "log_distancia": "numerica"
+  },
+  "guardar_fora": true,
+  "unidade": {
+    "chave": [],
+    "nome": "",
+    "agregacoes": [],
+    "minimo": 1
+  }
+}

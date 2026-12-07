@@ -1,0 +1,8 @@
+;Uso A;Uso B;Uso C;Uso D;Uso E;Uso F;Uso G;Uso H
+Registros;120.054;164.466;150.552;110.796;98.764;160.869;88.701;100.169
+% da base;12,1%;16,5%;15,1%;11,1%;9,9%;16,2%;8,9%;10,1%
+member_casual (mais frequente);member (92%);member (86%);member (86%);member (81%);member (79%);member (78%);member (74%);member (60%)
+start_lat (mediana);40,74;40,74;40,74;40,74;40,74;40,74;40,74;40,74
+start_lng (mediana);-73,98;-73,98;-73,98;-73,98;-73,98;-73,98;-73,98;-73,98
+rideable_type (mais frequente);classic_bike (63%);classic_bike (58%);classic_bike (62%);classic_bike (52%);classic_bike (67%);classic_bike (51%);classic_bike (63%);classic_bike (58%)
+duracao_min (mediana);5,38;6,66;6,44;16,81;7,05;18,99;9,45;24,59

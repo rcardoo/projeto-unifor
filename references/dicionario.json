@@ -1,0 +1,88 @@
+{
+  "base": "data/raw/202305-citibike-tripdata_1.csv",
+  "leitura": {
+    "formato": "csv",
+    "sep": ","
+  },
+  "linhas": 1000000,
+  "colunas": [
+    {
+      "nome": "ride_id",
+      "descricao": "Código único da viagem",
+      "tipo": "Nominal",
+      "papel": "identificador"
+    },
+    {
+      "nome": "rideable_type",
+      "descricao": "Tipo de bicicleta usada: clássica ou elétrica",
+      "tipo": "Nominal",
+      "papel": "atributo"
+    },
+    {
+      "nome": "started_at",
+      "descricao": "Data e hora em que a bicicleta foi retirada (horário de Nova York)",
+      "tipo": "Temporal",
+      "papel": "atributo"
+    },
+    {
+      "nome": "ended_at",
+      "descricao": "Data e hora em que a bicicleta foi devolvida",
+      "tipo": "Temporal",
+      "papel": "atributo"
+    },
+    {
+      "nome": "start_station_name",
+      "descricao": "Nome da estação de retirada",
+      "tipo": "Nominal",
+      "papel": "identificador"
+    },
+    {
+      "nome": "start_station_id",
+      "descricao": "Código da estação de retirada",
+      "tipo": "Nominal",
+      "papel": "identificador"
+    },
+    {
+      "nome": "end_station_name",
+      "descricao": "Nome da estação de devolução (vazio quando a elétrica foi deixada fora de estação)",
+      "tipo": "Nominal",
+      "papel": "identificador"
+    },
+    {
+      "nome": "end_station_id",
+      "descricao": "Código da estação de devolução",
+      "tipo": "Nominal",
+      "papel": "identificador"
+    },
+    {
+      "nome": "start_lat",
+      "descricao": "Latitude do ponto de retirada (graus)",
+      "tipo": "Contínua",
+      "papel": "atributo"
+    },
+    {
+      "nome": "start_lng",
+      "descricao": "Longitude do ponto de retirada (graus)",
+      "tipo": "Contínua",
+      "papel": "atributo"
+    },
+    {
+      "nome": "end_lat",
+      "descricao": "Latitude do ponto de devolução (graus)",
+      "tipo": "Contínua",
+      "papel": "atributo"
+    },
+    {
+      "nome": "end_lng",
+      "descricao": "Longitude do ponto de devolução (graus)",
+      "tipo": "Contínua",
+      "papel": "atributo"
+    },
+    {
+      "nome": "member_casual",
+      "descricao": "Tipo de usuário: membro (assinante anual) ou casual (passe avulso/diário). Fica fora do agrupamento; serve para interpretar os grupos",
+      "tipo": "Nominal",
+      "papel": "reservada"
+    }
+  ]
+}

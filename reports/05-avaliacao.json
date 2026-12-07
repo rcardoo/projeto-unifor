@@ -1,0 +1,155 @@
+{
+  "modelo": {
+    "modelo": "k-means",
+    "params": "{'init': 'k-means++', 'n_clusters': 8}",
+    "configuracao": "init k-means++",
+    "grupos": 8,
+    "silhueta": 0.27411874630347355,
+    "maior_grupo": 0.16539701982459262,
+    "ruido": 0.0,
+    "arquivo": "model_k_means.joblib",
+    "registros": 994371,
+    "colunas": 5,
+    "variaveis": 5,
+    "onehot": 0,
+    "remover": [],
+    "configuracoes": 10,
+    "aprovadas": 10,
+    "sem_aprovacao": [],
+    "amostra_silhueta": 10000,
+    "negativos": 0.0149,
+    "nomes": [
+      "Uso A",
+      "Uso B",
+      "Uso C",
+      "Uso D",
+      "Uso E",
+      "Uso F",
+      "Uso G",
+      "Uso H"
+    ],
+    "escalas": {}
+  },
+  "criterios": [
+    {
+      "id": "segmentos",
+      "critério": "Segmentos operáveis",
+      "meta": "3 a 8",
+      "obtido": "8",
+      "atende": true,
+      "crítico": true,
+      "objetivo": 1
+    },
+    {
+      "id": "menor",
+      "critério": "Menor segmento",
+      "meta": "≥ 3% da base",
+      "obtido": "8,9%",
+      "atende": true,
+      "crítico": true,
+      "objetivo": 1
+    },
+    {
+      "id": "valor",
+      "critério": "member_casual = member distingue os segmentos",
+      "meta": "razão ≥ 1,3 e p < 0,05",
+      "obtido": "1,52 (p ≈ 0)",
+      "atende": true,
+      "crítico": true,
+      "objetivo": 2
+    },
+    {
+      "id": "classificavel",
+      "critério": "Registro novo classificável",
+      "meta": "acurácia ≥ 85%",
+      "obtido": "99,6%",
+      "atende": true,
+      "crítico": true,
+      "objetivo": 1
+    },
+    {
+      "id": "silhueta",
+      "critério": "Separação dos grupos",
+      "meta": "silhueta ≥ 0,25",
+      "obtido": "0,274",
+      "atende": true,
+      "crítico": true,
+      "objetivo": 1
+    },
+    {
+      "id": "cobertura",
+      "critério": "Cobertura da base",
+      "meta": "100% com segmento",
+      "obtido": "100,0%",
+      "atende": true,
+      "crítico": false,
+      "objetivo": 1
+    },
+    {
+      "id": "maior",
+      "critério": "Maior segmento",
+      "meta": "≤ 50% da base",
+      "obtido": "16,5%",
+      "atende": true,
+      "crítico": false,
+      "objetivo": 3
+    },
+    {
+      "id": "estabilidade",
+      "critério": "Segmentos estáveis",
+      "meta": "ARI ≥ 0,80 em 5 reamostragens",
+      "obtido": "0,923",
+      "atende": true,
+      "crítico": true,
+      "objetivo": 1
+    }
+  ],
+  "aprovado": true,
+  "falhas_criticas": [],
+  "ressalvas": [],
+  "proxima_acao": "Implantação",
+  "justificativa": "8 de 8 critérios atendidos; críticos com falha: nenhum.",
+  "acoes": [],
+  "medidas": {
+    "segmentos": 8,
+    "menor": 0.08920312438717541,
+    "maior": 0.16539701982459262,
+    "silhueta": 0.27411874630347355,
+    "acuracia": 0.9958365638671427,
+    "cobertura": 1.0,
+    "razao": 1.5182088282873936,
+    "p_valor": 0.0,
+    "dobras": 5,
+    "registros": 994371,
+    "equilibrio": 0.5393272773703988,
+    "estabilidade": 0.9229533649880901,
+    "anomalias": null
+  },
+  "valor": {
+    "coluna": "member_casual",
+    "categoria": "member",
+    "nome": "% member_casual = member"
+  },
+  "financeiro": null,
+  "importancia": {
+    "fim_de_semana": 0.2196,
+    "hora_cos": 0.2175,
+    "hora_sin": 0.2041,
+    "log_distancia": 0.2,
+    "log_duracao": 0.1588
+  },
+  "descobertas": [
+    "A base foi dividida em **8 segmentos** pelo k-means; o menor tem 8,9% dos registros.",
+    "A fatia de `member_casual` = member vai de **60,3%** a **91,5%** (1,52×) entre os segmentos.",
+    "As variáveis que mais separam os segmentos são **fim_de_semana, hora_cos, hora_sin**.",
+    "Um registro novo é atribuído ao segmento certo em **99,6%** dos casos.",
+    "A separação geométrica é adequada (silhueta 0,274)."
+  ],
+  "limitacoes": [
+    "A base cobre só 01 a 14/05/2023 (primavera, duas semanas): o padrão de verão, inverno e férias precisa ser confirmado com outros meses.",
+    "O modelo descreve viagens, não pessoas: sem identificador de usuário, \"casual com comportamento de membro\" é uma viagem, não um cliente a contatar diretamente; a campanha é dirigida por estação e horário.",
+    "O saldo de saídas e chegadas mostra pressão sobre a estação, mas não a ocupação real: sem a capacidade das docas não dá para dizer quando ela fica vazia ou cheia.",
+    "A distância é em linha reta entre as estações, não o trajeto percorrido; idas e voltas têm distância zero.",
+    "Os segmentos refletem as escolhas de pré-processamento do 03 (hora cíclica, log de duração e distância, padronização); com outra escala, eles podem mudar."
+  ]
+}

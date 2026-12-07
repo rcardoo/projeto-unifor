@@ -1,0 +1,96 @@
+{
+  "titulo": "Tipos de uso da Citi Bike — maio de 2023",
+  "organizacao": "Equipe Mobilidade",
+  "sumario": [
+    "**Há 8 tipos de uso**, e o que os separa é **quando** a viagem acontece (hora e dia útil × fim de semana) e **quão longa** ela é: quatro usos curtos (~1 km, 5–9 min) e dois deslocamentos longos (~3 km, 17–19 min) em dia útil; três usos de fim de semana, o mais distinto o passeio de 25 min e 3,3 km.",
+    "**Redistribuição:** no pico da manhã de dia útil, estações residenciais e de terminais (8 Ave & W 31 St, W 43 St & 10 Ave, FDR Drive & E 35 St) perdem 40–50 bicicletas por dia, e estações de escritório (E 47 St & Park Ave, 1 Ave & E 68 St) acumulam ~90; à tarde o fluxo se inverte, com Tribeca (North Moore St & Greenwich St, −112/dia) como o maior esvaziamento.",
+    "**Marketing:** 38,9% das viagens de casuais (75.360 de 193.964) já caem nos usos dominados por membros (A–D). As estações com mais desses casuais ficam no entorno do Central Park, o que pede cautela: pode ser turista, não residente.",
+    "**Expansão:** Midtown é dominada pelo deslocamento de dia útil (24,8% de uso de fim de semana); Brooklyn, Downtown e a orla do Hudson têm ~31%, ou seja, áreas residenciais e de lazer geram mais uso de fim de semana."
+  ],
+  "problema": "Hoje a operadora trata todas as viagens como iguais. Na prática há usos muito diferentes (ida ao trabalho no pico, passeio de fim de semana no parque, trajeto curto de última milha, viagem turística de casual), e cada um esvazia ou lota estações em horários diferentes. Sofrem o usuário que encontra a estação vazia ou cheia, a equipe de rebalanceamento que manda caminhões sem saber o padrão, e o Marketing, que oferece assinatura a todo casual por igual.\n\nResponder: que tipos de uso da bicicleta existem, e onde e quando cada um acontece? Com isso a operadora decide (1) a rota e o horário dos caminhões de redistribuição por tipo de uso e estação, (2) quais usuários casuais que já se comportam como membros recebem oferta de assinatura e (3) que tipo de região gera que tipo de uso, para priorizar estações novas.",
+  "acao": "Operações recebe, por grupo, as estações e horários que mais esvaziam ou lotam, para montar as rotas dos caminhões; Marketing recebe a lista de estações onde casuais têm comportamento de membro, para a campanha de assinatura; Expansão recebe o mapa de que tipo de uso cada região gera.",
+  "decisoes": [
+    "**a coluna `member_casual` ficou fora do agrupamento.** Ela é retirada da matriz antes de qualquer algoritmo rodar, e só é lida para descrever os segmentos;",
+    "**todos os algoritmos foram medidos na mesma régua**, a silhueta no mesmo espaço, e só depois de passar por uma regra de admissão declarada antes do resultado;",
+    "**a decisão de implantar saiu de uma regra**, também declarada antes: um critério crítico reprovado basta para barrar.",
+    "**a unidade de análise é a viagem** (`ride_id`), e o espaço do agrupamento tem só 5 colunas: hora em seno/cosseno (23h e 0h ficam vizinhas), fim de semana, e log de duração e de distância (as caudas longas não dominam a distância euclidiana);",
+    "**a estação ficou fora do agrupamento de propósito:** o \"onde\" é lido depois, cruzando o segmento de cada viagem com as estações de saída e chegada, para os tipos valerem em qualquer estação, inclusive em uma nova;",
+    "**a primeira iteração (mini batch k-means) foi reprovada** na estabilidade (ARI 0,548 < 0,80, critério crítico); a segunda, só k-means com k de 4 a 8, passou com ARI 0,923 sem mudar nenhum critério."
+  ],
+  "segmentos": {
+    "Uso A": "**Curta da manhã, dia útil** (12,1%). Pico às 8h, 5,4 min, 0,9 km, 91,5% membros: a última milha até o trabalho.",
+    "Uso B": "**Curta da tarde, dia útil** (16,5%). Pico às 15h, 6,7 min, 0,9 km, 86,1% membros: recados e trechos curtos no meio do dia.",
+    "Uso C": "**Curta da noite, dia útil** (15,1%). Pico às 19h, 6,4 min, 0,9 km, 85,6% membros: volta curta do trabalho e saída à noite.",
+    "Uso D": "**Deslocamento longo da manhã** (11,1%). Pico às 9h, 16,8 min, 2,8 km, 81,5% membros: o commute inteiro feito de bicicleta.",
+    "Uso E": "**Curta de fim de semana** (9,9%). Pico ao meio-dia, 7,0 min, 0,9 km, 79,1% membros: deslocamentos de bairro no sábado e domingo.",
+    "Uso F": "**Deslocamento longo do fim da tarde** (16,2%). Pico às 17h, 19,0 min, 2,9 km, 77,9% membros: a volta para casa, mais longa e sem pressa que a ida.",
+    "Uso G": "**Fim de semana à noite** (8,9%). Pico às 18h, 9,5 min, 1,2 km, 74,5% membros: saída de lazer no fim do dia.",
+    "Uso H": "**Passeio de fim de semana** (10,1%). Pico às 14h, 24,6 min, 3,3 km, só 60,3% membros: lazer em parques e orla, onde estão os casuais."
+  },
+  "insights": [
+    {
+      "insight": "A fatia de `member_casual` = member vai de 60,3% a 91,5% (1,52×) entre os segmentos",
+      "evidencia": "notebook 05 · avaliação",
+      "dono": "Marketing"
+    },
+    {
+      "insight": "As variáveis que mais separam os segmentos são fim_de_semana, hora_cos, hora_sin",
+      "evidencia": "notebook 05 · avaliação",
+      "dono": "Operações (rebalanceamento)"
+    },
+    {
+      "insight": "Um registro novo é atribuído ao segmento certo em 99,6% dos casos",
+      "evidencia": "notebook 05 · avaliação",
+      "dono": "Ciência de dados"
+    },
+    {
+      "insight": "A separação geométrica é adequada (silhueta 0,274)",
+      "evidencia": "notebook 05 · avaliação",
+      "dono": "Ciência de dados"
+    },
+    {
+      "insight": "O pico da manhã esvazia estações residenciais e de terminais e lota as de escritório em Midtown; à tarde o sentido se inverte",
+      "evidencia": "docs/tabelas/negocio/redistribuicao-manha-dia-util.csv e redistribuicao-tarde-dia-util.csv",
+      "dono": "Operações (rebalanceamento)"
+    },
+    {
+      "insight": "38,9% das viagens de casuais já têm perfil de membro, concentradas no entorno do Central Park",
+      "evidencia": "docs/tabelas/negocio/p3-resumo.csv e p3-estacoes-alvo-assinatura.csv",
+      "dono": "Marketing"
+    },
+    {
+      "insight": "Regiões residenciais e de lazer (Brooklyn, Downtown, orla do Hudson) geram mais uso de fim de semana que Midtown (31% contra 25%)",
+      "evidencia": "docs/imagens/negocio/mapa-uso-por-estacao.png e perfil-de-uso-por-estacao.csv",
+      "dono": "Expansão"
+    }
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Quantos tipos de uso distintos aparecem nas viagens de maio/2023, e qual a participação de cada um no total de viagens?",
+      "resposta": "Oito tipos de uso. Participação: A curta da manhã 12,1%, B curta da tarde 16,5%, C curta da noite 15,1%, D deslocamento longo da manhã 11,1%, E curta de fim de semana 9,9%, F deslocamento longo do fim da tarde 16,2%, G fim de semana à noite 8,9%, H passeio de fim de semana 10,1% (`docs/tabelas/negocio/p1-tipos-de-uso.csv`).",
+      "situacao": "respondida"
+    },
+    {
+      "pergunta": "Em que horas e dias da semana, e em quais estações, cada tipo de uso se concentra (top 10 estações de saída e chegada por grupo)?",
+      "resposta": "Hora mediana e dia: A 8h, B 15h, C 19h, D 9h e F 17h em dia útil; E 12h, G 18h e H 14h no fim de semana. As 10 estações de saída e de chegada de cada uso estão em `docs/tabelas/negocio/p2-top10-estacoes-por-uso.csv`; por exemplo, A sai de W 31 St & 7 Ave e chega em Broadway & E 14 St, e H se concentra no Central Park e na orla. O saldo por estação e faixa horária, para os caminhões, está nas tabelas `redistribuicao-*.csv`.",
+      "situacao": "respondida"
+    },
+    {
+      "pergunta": "Que percentual das viagens de usuários casuais cai em grupos dominados por membros, e em quais estações esses casuais estão?",
+      "resposta": "38,9% (75.360 de 193.964 viagens de casuais) caem nos usos A–D, em que a fatia de membros supera a média de 80,5%. As estações com mais desses casuais são Grand Army Plaza & Central Park S, Central Park S & 6 Ave e 7 Ave & Central Park South (`p3-estacoes-alvo-assinatura.csv`). Ressalva: os dados não identificam o usuário, então trata-se de viagens, não de pessoas, e no entorno do Central Park parte pode ser de turistas, que não assinariam.",
+      "situacao": "respondida, com ressalva"
+    }
+  ],
+  "nao_entregue": [
+    "**Capacidade e ocupação das docas:** o saldo de saídas e chegadas mostra onde a estação esvazia ou lota, mas não quando ela fica de fato vazia. Isso pede o feed GBFS da Citi Bike, a lacuna já registrada nos critérios de sucesso.",
+    "**Mês inteiro:** a base tem 1 milhão de viagens de 01 a 14/05/2023 (o primeiro arquivo do mês), então não há duas semanas completas de cada dia da semana nem efeito de clima ou feriado.",
+    "**Identificação do usuário:** sem um id de cliente, a resposta de Marketing é em viagens e estações, não numa lista de pessoas para a campanha."
+  ],
+  "proximos": [
+    "Operações: testar por duas semanas as rotas de caminhão a partir das tabelas de redistribuição (manhã e tarde) e medir a queda de estações vazias ou cheias.",
+    "Marketing: campanha de assinatura nas estações-alvo fora do Central Park primeiro (Broadway & W 58 St, West St & Chambers St, 10 Ave & W 14 St), onde é menos provável que o casual seja turista.",
+    "Dados: juntar o feed GBFS (capacidade e ocupação) e os demais arquivos de maio, e refazer o 05 com o mês inteiro.",
+    "Pré-requisito da primeira janela: cada segmento ter uma ação e uma métrica de negócio definidas com a área de negócio.",
+    "Pré-requisito da primeira janela: o corte de fronteira estar calibrado contra o volume que a equipe consegue revisar."
+  ]
+}

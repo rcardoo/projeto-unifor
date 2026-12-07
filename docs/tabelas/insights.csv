@@ -1,0 +1,12 @@
+insights
+"O período real é 01 a 14/05/2023 (duas semanas completas): 1 milhão de viagens; 120 viagens começam entre 18/03 e 30/04 e são devoluções atrasadas ou registros antigos. Consequência: a limpeza mantém só viagens iniciadas em maio e a análise é de dias úteis × fim de semana dessas duas semanas."
+Nenhum ride_id duplicado: cada linha é de fato uma viagem, a entidade de análise do Canvas.
+0,39% das viagens não têm estação final (3.877) e 3.866 não têm nem coordenada final: são bicicletas perdidas, roubadas ou devolvidas fora do sistema. Sem destino não há distância nem saldo por estação. Consequência: remover essas linhas na limpeza (perda desprezível).
+148 viagens (0,01%) não têm estação nem coordenada de origem. Consequência: remover.
+A base bruta não tem nenhuma variável de comportamento pronta: só carimbos de tempo e coordenadas. O tipo de uso está em variáveis derivadas. Consequência: a limpeza cria duração (min), hora de início, dia da semana, fim de semana, distância em linha reta (km), velocidade média e ida e volta à mesma estação.
+"Duração: mediana de 10 min, 95% abaixo de 41 min, mas cauda até 50 dias (1.242 viagens acima de 24 h, 3.345 acima de 3 h). Consequência: remover viagens com mais de 3 h (falha de devolução) e com menos de 1 min (retirada desistida); usar log da duração no modelo por causa da assimetria."
+"Distância em linha reta: mediana de 1,4 km, 99% abaixo de 8,2 km; 3,4% das viagens começam e terminam na mesma estação (distância 0). Essas idas e voltas são um padrão de passeio, não erro. Consequência: manter, com uma marca ida_e_volta, e usar log(1+km)."
+start_lat × end_lat têm correlação 0,89 e start_lng × end_lng 0,80: as viagens são locais, quase sempre no mesmo bairro. As coordenadas descrevem onde, não como se usa. Consequência: coordenadas ficam fora do agrupamento e voltam só para mapear os grupos por estação.
+Os 'atípicos' de latitude/longitude (cerca de 2%) são estações reais do Bronx, alto Manhattan e Jersey City, não erros. Consequência: não cortar por coordenada.
+80% das viagens são de membros e 20% de casuais. Casuais pedalam mais tempo (mediana 16 min contra 9) e mais no fim de semana (43% contra 26%). Isso indica que hora, dia e duração separam usos, mas o rótulo fica reservado: entra só para interpretar os grupos.
+Bicicleta elétrica é 41% das viagens e a proporção de casuais quase não muda entre clássica e elétrica (18% contra 21%). Consequência: rideable_type entra no modelo como um traço do uso (0/1), não como proxy do tipo de usuário.

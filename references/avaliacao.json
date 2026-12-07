@@ -1,0 +1,127 @@
+{
+  "valor": {
+    "coluna": "member_casual",
+    "categoria": "member"
+  },
+  "criterios": {
+    "segmentos": {
+      "usar": true,
+      "min": 3,
+      "max": 8,
+      "critico": true,
+      "objetivo": 1
+    },
+    "menor": {
+      "usar": true,
+      "min": 0.03,
+      "critico": true,
+      "objetivo": 1
+    },
+    "valor": {
+      "usar": true,
+      "razao": 1.3,
+      "critico": true,
+      "objetivo": 2
+    },
+    "classificavel": {
+      "usar": true,
+      "min": 0.85,
+      "critico": true,
+      "objetivo": 1
+    },
+    "silhueta": {
+      "usar": true,
+      "min": 0.25,
+      "critico": true,
+      "objetivo": 1
+    },
+    "cobertura": {
+      "usar": true,
+      "min": 1,
+      "critico": false,
+      "objetivo": 1
+    },
+    "maior": {
+      "usar": true,
+      "max": 0.5,
+      "critico": false,
+      "objetivo": 3
+    },
+    "equilibrio": {
+      "usar": false,
+      "min": 0.2,
+      "critico": false,
+      "objetivo": null
+    },
+    "estabilidade": {
+      "usar": true,
+      "min": 0.8,
+      "critico": true,
+      "objetivo": 1
+    },
+    "anomalias": {
+      "usar": false,
+      "max": 0.03,
+      "critico": false,
+      "objetivo": null
+    }
+  },
+  "financeiro": {
+    "usar": false,
+    "coluna": null,
+    "moeda": "R$",
+    "anos": 1,
+    "taxa": 0.06,
+    "ganhos": {
+      "pessimista": 0.01,
+      "base": 0.03,
+      "otimista": 0.05
+    },
+    "implantacao": 150000,
+    "anual": 40000
+  },
+  "perfil": [
+    "start_lat",
+    "start_lng",
+    "rideable_type",
+    "duracao_min",
+    "member_casual",
+    "hora",
+    "fim_de_semana",
+    "distancia_km"
+  ],
+  "acoes": {
+    "segmentos": "restringir o número de segmentos à faixa do negócio na regra de admissão do 04-0",
+    "menor": "subir o tamanho mínimo de segmento na regra do 04-0, ou fundir os segmentos pequenos",
+    "valor": "revisar as variáveis do modelo no 04-0 (as que descrevem o valor), ou agrupar sobre as bases reduzidas do 04-2",
+    "classificavel": "treinar e validar um classificador supervisionado sobre os segmentos",
+    "silhueta": "reduzir a dimensionalidade (04-2) e revisar o peso do one-hot no 03",
+    "cobertura": "atribuir o ruído ao segmento mais próximo, ou trocar o algoritmo de densidade",
+    "maior": "baixar o teto do maior grupo na regra de admissão do 04-0, ou subir o número de segmentos",
+    "equilibrio": "fundir os segmentos pequenos, ou trocar por um algoritmo de centroides (que tende a equilibrar)",
+    "estabilidade": "os segmentos dependem da amostra: reduzir variáveis (04-2), rever o pré-processamento ou baixar k",
+    "anomalias": "ajustar a fatia esperada ou os votos no 04-4 à capacidade de investigação da equipe",
+    "financeiro": "revalidar o ganho e os custos com a área de negócio: no cenário base o investimento não se paga no ano 1"
+  },
+  "lacunas": [
+    {
+      "lacuna": "Sem capacidade/ocupação das estações",
+      "onde": "ingestão (2.1)",
+      "efeito": "a meta de estações vazias/cheias não pode ser medida; só o saldo saídas − chegadas",
+      "correcao": "ingerir o feed GBFS station_status/station_information no mesmo período"
+    },
+    {
+      "lacuna": "1ª iteração: mini batch k-means (6 usos) instável, ARI 0,548",
+      "onde": "04-0",
+      "efeito": "reprovou o critério crítico de estabilidade (≥ 0,80) e barrou a implantação; os segmentos dependiam da amostra",
+      "correcao": "2ª iteração só com k-means completo e k de 4 a 8: em teste de reamostragem o k-means teve ARI 0,92 a 0,98 para k ≥ 4, e k = 3 também era instável (0,61). Critérios mantidos"
+    }
+  ],
+  "limitacoes": [
+    "A base cobre só 01 a 14/05/2023 (primavera, duas semanas): o padrão de verão, inverno e férias precisa ser confirmado com outros meses.",
+    "O modelo descreve viagens, não pessoas: sem identificador de usuário, \"casual com comportamento de membro\" é uma viagem, não um cliente a contatar diretamente; a campanha é dirigida por estação e horário.",
+    "O saldo de saídas e chegadas mostra pressão sobre a estação, mas não a ocupação real: sem a capacidade das docas não dá para dizer quando ela fica vazia ou cheia.",
+    "A distância é em linha reta entre as estações, não o trajeto percorrido; idas e voltas têm distância zero.",
+    "Os segmentos refletem as escolhas de pré-processamento do 03 (hora cíclica, log de duração e distância, padronização); com outra escala, eles podem mudar."
+  ]
+}

@@ -1,0 +1,5 @@
+Característica;Registros atípicos;% dos registros;Menor valor atípico;Atípico abaixo de;Atípico acima de;Maior valor atípico
+start_lat;23000;2.3;40.633385;40.64;40.84;40.88226
+start_lng;20195;2.02;;;-73.9;-73.88145
+end_lat;20324;2.03;40.633385;40.64;40.84;40.88226
+end_lng;21556;2.16;-74.066921;-74.04;-73.91;-73.88145

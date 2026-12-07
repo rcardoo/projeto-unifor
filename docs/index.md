@@ -1,33 +1,33 @@
-# projeto
+# Tipos de uso da Citi Bike — maio de 2023
 
 ## Introdução
 
-<span style="color:red">**Adicione um texto**</span>
+A Citi Bike registra cada viagem, mas trata todas como iguais. Este projeto descobre que tipos de uso da bicicleta existem e onde e quando cada um acontece, para orientar a redistribuição das bicicletas, a campanha de assinatura e a escolha de novas estações.
 
 ## Dados do projeto
 
-<span style="color:red">**Adicione um texto**</span>
+1 milhão de viagens da Citi Bike entre 01 e 14/05/2023 (arquivo público `202305-citibike-tripdata_1.csv`, 13 colunas). Ver [fonte de dados](fonte-dados.md).
 
 ### Levantamento inicial
 
 !!! info "Tipo do projeto"
-    - [ ] Análise exploratória
+    - [x] Análise exploratória
     - [ ] Modelo preditivo
     - [ ] Modelo de classificação
-    - [ ] Modelo de agrupamento
+    - [x] Modelo de agrupamento
     - [ ] Detecção de anomalias
 
 ### Nível de acesso
 
 !!! warning "Confidencialidade"
-    - [ ] Público
+    - [x] Público
     - [ ] Interno (toda a organização)
     - [ ] Restrito (apenas a área requisitante)
 
 ### Objetivos de negócio
 
 !!! quote ""
-    <span style="color:red">**Adicione um texto**</span>
+    Redistribuição: saber onde e quando faltam ou sobram bicicletas. Marketing: achar os casuais que já usam como membros. Expansão: saber que tipo de região gera que tipo de uso.
 
 ## Sobre o projeto
 
@@ -35,7 +35,7 @@
 
 | Data       | Versão | Descrição                   | Autor         |
 | :--------- | :----- | :-------------------------- | :------------ |
-| 00/00/0000 | 1.0    | Versão inicial do documento | Nome do autor |
+| 07/12/2026 | 1.0    | Versão inicial do documento | Equipe Mobilidade |
 
 ### Dados do solicitante
 

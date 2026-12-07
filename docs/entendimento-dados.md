@@ -24,33 +24,32 @@ qualidade** e **o que isso impede ou permite** dentro dos objetivos do projeto.
 
 ## Dados iniciais
 
-<span style="color:red">**Indique de onde vieram os dados analisados aqui e em qual
-notebook está a apuração desta página.**</span>
+Os dados são o arquivo público `202305-citibike-tripdata_1.csv` da Citi Bike (1.000.000 viagens × 13 colunas, ver [fonte de dados](fonte-dados.md)). A apuração desta página está no notebook `01-analise-exploratoria.ipynb`.
 
 ## Descrição dos dados
 
 ### Grão
 
-Cada linha é um(a) **&lt;grão do registro&gt;** (`coluna_identificadora`).
+Cada linha é um(a) **viagem** (`ride_id`).
 
-<span style="color:red">**Diga se a tabela é normalizada ou achatada e, se for achatada,
-quantas dimensões estão embutidas nela.**</span>
+A tabela é achatada: cada viagem traz embutidas três dimensões, a estação de origem (nome, id, coordenadas), a estação de destino (as mesmas quatro) e o tipo de bicicleta. O tipo de usuário (`member_casual`) é um atributo da viagem.
 
 ### Grupos de colunas
 
 | Dimensão | Exemplos de colunas |
 |:---|:---|
-| &lt;Dimensão de negócio&gt; | `coluna_a`, `coluna_b`, `coluna_c` |
-| &lt;Dimensão de negócio&gt; | `coluna_d`, `coluna_e` |
+| Quando | `started_at`, `ended_at` |
+| Onde | `start_station_name`, `start_station_id`, `start_lat`, `start_lng`, `end_station_name`, `end_station_id`, `end_lat`, `end_lng` |
+| Quem e com quê | `member_casual`, `rideable_type` |
 | Métricas | `metrica_a`, `metrica_b` |
 
 ### Cobertura frente aos critérios de sucesso
 
 | Requisito | Situação |
 |:---|:---|
-| &lt;Requisito vindo dos critérios de sucesso&gt; | **atendida** — &lt;com que dado&gt; |
-| &lt;Requisito vindo dos critérios de sucesso&gt; | **parcial** — &lt;o que falta&gt; |
-| &lt;Requisito vindo dos critérios de sucesso&gt; | **inviável** — &lt;por quê&gt; |
+| Tipos de uso e quando acontecem | **atendida**: carimbos de tempo e coordenadas de cada viagem |
+| Onde a estação esvazia ou lota | **parcial**: falta a capacidade e a ocupação das docas (GBFS) |
+| Lista de usuários casuais para a campanha | **inviável**: os dados públicos não identificam o usuário |
 
 ## Qualidade dos dados
 
@@ -62,11 +61,10 @@ como se fossem valores reais.
 
 | Sentinela | Significado |
 |:---|:---|
-| `<valor sentinela>` | &lt;o que representa na origem&gt; |
-| `<valor sentinela>` | &lt;o que representa na origem&gt; |
+| vazio em `end_station_*` / `end_lat` | bicicleta não devolvida em doca (perdida, roubada ou fora do sistema) |
+| vazio em `start_station_*` | origem não registrada |
 
-<span style="color:red">**Diga onde essas regras estão implementadas e se há exceção
-deliberada — alguma coluna em que a sentinela é categoria legítima e deve ser preservada.**</span>
+As regras estão no notebook 02 (`references/regras-limpeza.json`). Não há sentinela em texto: a ausência vem como vazio, e só nas pontas da viagem.
 
 ### Achados que mudam a análise
 
@@ -83,27 +81,27 @@ Registre aqui o que foi descoberto na exploração e que **altera alguma decisã
     - **valores extremos legítimos**: outliers que são reais e não podem ser removidos de
       somas, mas distorcem médias.
 
-1. <span style="color:red">**Achado — e o que ele muda na análise.**</span>
-2. <span style="color:red">**Achado — e o que ele muda na análise.**</span>
-3. <span style="color:red">**Achado — e o que ele muda na análise.**</span>
+1. **Não há comportamento pronto na base**, só carimbos de tempo e coordenadas. A análise depende de variáveis derivadas (duração, hora, fim de semana, distância).
+2. **A duração tem cauda de até 50 dias**, mas é falha de devolução, não uso. Cortar acima de 3 h e usar log evita que poucos registros dominem o agrupamento.
+3. **O período real é de 01 a 14/05/2023**, não o mês inteiro. Toda leitura de dia da semana tem só duas ocorrências de cada dia.
 
 ## Dimensões-chave
 
 Use esta seção para detalhar uma dimensão que exigiu tratamento próprio — porque não existia
 na origem, porque foi derivada, ou porque sustenta sozinha um critério de aceite.
 
-<span style="color:red">**Descreva a dimensão: de onde ela vem, como é derivada e por que a
-derivação foi feita assim.**</span>
+**Tipo de uso** (o segmento do k-means). Não existe na origem: é atribuído a cada viagem pelo modelo, a partir de quando ela acontece (hora em seno/cosseno, fim de semana) e de quão longa é (log de duração e de distância). Foi derivado assim para valer em qualquer estação e ser reaplicável a viagens novas.
 
 | Valor | Descrição | Regra de derivação |
 |:---|:---|:---|
-| `<valor>` | &lt;o que significa&gt; | &lt;condição que o produz&gt; |
-| `<valor>` | &lt;o que significa&gt; | &lt;condição que o produz&gt; |
+| `Uso A`–`Uso D` | curtas de dia útil (manhã, tarde, noite) e deslocamento longo da manhã | centróide do k-means mais próximo, em dia útil |
+| `Uso F` | deslocamento longo do fim da tarde | dia útil, pico às 17h, ~3 km |
+| `Uso E`, `Uso G`, `Uso H` | fim de semana: curta, à noite e passeio | `fim_de_semana` = 1 |
 
 ## Limitações
 
 O que os dados **não** permitem responder, com o impacto em cada objetivo afetado.
 
-<span style="color:red">**Declare cada limitação e qual objetivo ela afeta. Se depender de
-dado a ser fornecido por terceiro, registre também nas pendências dos
-[critérios de sucesso](criterios-sucesso.md).**</span>
+- **Sem ocupação das docas** (afeta Redistribuição): o saldo de saídas e chegadas mostra a pressão sobre a estação, não o momento em que ela fica vazia. Depende do feed GBFS, já registrado nas pendências dos [critérios de sucesso](criterios-sucesso.md).
+- **Sem identificação do usuário** (afeta Marketing): a resposta é em viagens e estações, não numa lista de pessoas.
+- **Só duas semanas de maio** (afeta os três objetivos): não há sazonalidade, clima ou feriados.

@@ -47,6 +47,15 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W", "UP"]
+# UP038 (isinstance com X | Y) foi descontinuada no ruff; a versão fixada no pre-commit ainda a aplica.
+ignore = ["UP038"]
+
+[tool.ruff.lint.per-file-ignores]
+# Notebooks gerados pelo BEDA: imports por célula, textos longos de relatório e
+# blocos condicionais (UMAP, impacto financeiro) que usam nomes de células desligadas.
+"notebooks/*.ipynb" = ["E402", "E501", "E741", "F821"]
+# Mensagens e docstrings em português nos módulos gerados passam de 100 colunas.
+"src/**/*.py" = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

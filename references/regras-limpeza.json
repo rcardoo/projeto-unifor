@@ -1,0 +1,95 @@
+{
+  "entrada": "data/raw/202305-citibike-tripdata_1.csv",
+  "leitura": {
+    "formato": "csv",
+    "sep": ","
+  },
+  "saida": "data/processed/202305-citibike-tripdata_1_tratado.csv",
+  "regras": [
+    {
+      "id": "mgfqizfy",
+      "tipo": "converter_tipo",
+      "titulo": "started_at em data",
+      "motivo": "O CSV traz a hora de retirada como texto; sem converter não há hora, dia da semana nem duração.",
+      "ativa": true,
+      "para": "data",
+      "coluna": "started_at"
+    },
+    {
+      "id": "gzotpz4w",
+      "tipo": "converter_tipo",
+      "titulo": "ended_at em data",
+      "motivo": "A hora de devolução vem como texto; é preciso data para calcular a duração da viagem.",
+      "ativa": true,
+      "para": "data",
+      "coluna": "ended_at"
+    },
+    {
+      "id": "1gmk3qng",
+      "tipo": "remover_linhas",
+      "titulo": "Remover viagens sem origem ou sem destino",
+      "motivo": "0,39% das viagens não têm estação ou coordenada final (bicicleta perdida, roubada ou deixada fora do sistema) e 0,01% não têm origem. Sem as duas pontas não há distância nem saldo por estação, que são a base da pergunta.",
+      "ativa": true,
+      "condicoes": [
+        {
+          "coluna": "end_lat",
+          "op": "vazio",
+          "valor": ""
+        },
+        {
+          "coluna": "start_lat",
+          "op": "vazio",
+          "valor": ""
+        },
+        {
+          "coluna": "end_station_id",
+          "op": "vazio",
+          "valor": ""
+        }
+      ],
+      "juncao": "ou"
+    },
+    {
+      "id": "eq28zvpk",
+      "tipo": "criar_coluna",
+      "titulo": "Duração da viagem em minutos",
+      "motivo": "A duração é o primeiro traço do tipo de uso: trajeto curto de deslocamento × passeio longo. A base não a traz pronta.",
+      "ativa": true,
+      "nome": "duracao_min",
+      "expressao": "(df[\"ended_at\"] - df[\"started_at\"]).dt.total_seconds() / 60"
+    },
+    {
+      "id": "pc998rbh",
+      "tipo": "remover_linhas",
+      "titulo": "Remover viagens inválidas ou fora do período",
+      "motivo": "Menos de 1 min é retirada desistida ou rebalanceamento; mais de 3 h (0,3%) é falha de devolução (cauda até 50 dias). As 120 viagens iniciadas antes de maio são registros residuais: o período analisado é 01 a 14/05/2023.",
+      "ativa": true,
+      "condicoes": [
+        {
+          "coluna": "duracao_min",
+          "op": "<",
+          "valor": "1"
+        },
+        {
+          "coluna": "duracao_min",
+          "op": ">",
+          "valor": "180"
+        },
+        {
+          "coluna": "started_at",
+          "op": "<",
+          "valor": "2023-05-01"
+        }
+      ],
+      "juncao": "ou"
+    },
+    {
+      "id": "4c2ndkkc",
+      "tipo": "codigo",
+      "titulo": "Variáveis de uso: quando, quanto e como",
+      "motivo": "A base só traz carimbos de tempo e coordenadas; o tipo de uso está em quando (hora, dia, fim de semana), quanto (duração, distância) e como (velocidade, ida e volta, elétrica). A hora vira seno/cosseno porque é cíclica, e duração/distância viram log pela cauda longa vista na EDA. Velocidade limitada a 40 km/h (acima disso é erro de GPS).",
+      "ativa": true,
+      "codigo": "import numpy as np\n\n# QUANDO: hora e dia da semana da retirada\ndf[\"hora\"] = df[\"started_at\"].dt.hour\ndf[\"dia_semana\"] = df[\"started_at\"].dt.dayofweek  # 0 = segunda ... 6 = domingo\ndf[\"fim_de_semana\"] = (df[\"dia_semana\"] >= 5).astype(int)\n# a hora é cíclica (23h fica ao lado de 0h): seno e cosseno no círculo de 24 h\nhora_decimal = df[\"hora\"] + df[\"started_at\"].dt.minute / 60\ndf[\"hora_sin\"] = np.sin(2 * np.pi * hora_decimal / 24)\ndf[\"hora_cos\"] = np.cos(2 * np.pi * hora_decimal / 24)\n\n# QUANTO: distância em linha reta (haversine) entre retirada e devolução, em km\nla1, lo1, la2, lo2 = (np.radians(df[c]) for c in [\"start_lat\", \"start_lng\", \"end_lat\", \"end_lng\"])\na = np.sin((la2 - la1) / 2) ** 2 + np.cos(la1) * np.cos(la2) * np.sin((lo2 - lo1) / 2) ** 2\ndf[\"distancia_km\"] = 2 * 6371 * np.arcsin(np.sqrt(a))\n\n# COMO: devolvida na mesma estação (passeio de ida e volta), velocidade média e tipo de bicicleta\ndf[\"ida_e_volta\"] = (df[\"start_station_name\"] == df[\"end_station_name\"]).astype(int)\ndf[\"velocidade_kmh\"] = (df[\"distancia_km\"] / (df[\"duracao_min\"] / 60)).clip(upper=40)\ndf[\"eletrica\"] = (df[\"rideable_type\"] == \"electric_bike\").astype(int)\n\n# duração e distância têm cauda longa à direita: o log evita que poucas viagens longas dominem a distância do k-means\ndf[\"log_duracao\"] = np.log(df[\"duracao_min\"])\ndf[\"log_distancia\"] = np.log1p(df[\"distancia_km\"])"
+    }
+  ]
+}

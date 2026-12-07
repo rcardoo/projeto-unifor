@@ -15,7 +15,11 @@ nav:
   - Preparação dos dados: preparacao.md
   - Modelagem dos dados: modelagem.md
   - Avaliação dos resultados: avaliacao.md
+  - Respostas ao negócio: respostas-negocio.md
   - Implementação: implementacao.md
+  - Percurso PBL:
+      - Canvas do Problema: pbl/canvas-do-problema.md
+      - Quadro PBL: pbl/quadro-pbl.md
   - Status do projeto: status.md
 
 plugins:

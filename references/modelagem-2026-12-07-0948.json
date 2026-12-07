@@ -1,0 +1,72 @@
+{
+  "entrada": "data/processed/202305-citibike-tripdata_1_preparada.csv",
+  "descrever": "data/processed/202305-citibike-tripdata_1_tratado.csv",
+  "remover": [],
+  "algoritmos": [
+    "kmeans",
+    "minibatch",
+    "bisecting",
+    "mahalanobis",
+    "gmm"
+  ],
+  "k": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "faixa": [
+    3,
+    8
+  ],
+  "maior_grupo": 0.6,
+  "ruido": 0.2,
+  "silhueta_minima": 0.25,
+  "amostra": 10000,
+  "perfil": [
+    "member_casual",
+    "start_lat",
+    "start_lng",
+    "rideable_type",
+    "duracao_min",
+    "distancia_km",
+    "hora",
+    "fim_de_semana",
+    "ida_e_volta",
+    "velocidade_kmh"
+  ],
+  "ordenar": {
+    "coluna": "member_casual",
+    "categoria": "member"
+  },
+  "rotulo": "Uso",
+  "notebooks": {
+    "cotovelo": false,
+    "reducao": true,
+    "associacao": false,
+    "anomalias": false
+  },
+  "anomalias": {
+    "contaminacao": 0.02,
+    "metodos": [
+      "isolation",
+      "lof",
+      "envelope"
+    ],
+    "votos": 2
+  },
+  "reducao": {
+    "variancia": 0.9,
+    "umap": false
+  },
+  "associacao": {
+    "min_suporte": 0.15,
+    "max_itens": 3,
+    "suporte_maximo": 0.9,
+    "min_confianca": 0.6,
+    "min_lift": 1.2,
+    "alvo": "member_casual"
+  }
+}

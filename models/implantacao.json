@@ -1,0 +1,197 @@
+{
+  "modelo": {
+    "modelo": "k-means",
+    "params": "{'init': 'k-means++', 'n_clusters': 8}",
+    "grupos": 8,
+    "silhueta": 0.27411874630347355,
+    "arquivo": "model_k_means.joblib"
+  },
+  "usar_predict": true,
+  "metrica": "euclidean",
+  "base": "models/referencia.csv",
+  "colunas": [
+    "fim_de_semana",
+    "hora_sin",
+    "hora_cos",
+    "log_duracao",
+    "log_distancia"
+  ],
+  "numericas": [
+    "fim_de_semana",
+    "hora_sin",
+    "hora_cos",
+    "log_duracao",
+    "log_distancia"
+  ],
+  "ordinais": [],
+  "nominais": [],
+  "datas": [],
+  "niveis": {},
+  "colunas_modelo": [
+    "fim_de_semana",
+    "hora_sin",
+    "hora_cos",
+    "log_duracao",
+    "log_distancia"
+  ],
+  "centroides": [
+    [
+      -0.6379566900562113,
+      1.5192841686417276,
+      -0.5648218520405771,
+      -0.8087272998327382,
+      -0.6286098150869823
+    ],
+    [
+      -0.6379566900566302,
+      -0.5122553313751911,
+      -0.5586099603890976,
+      -0.5085576270302012,
+      -0.6105896471382075
+    ],
+    [
+      -0.6379566900565256,
+      -0.5697887060358972,
+      1.2466228981328238,
+      -0.569998893263648,
+      -0.5959441453734252
+    ],
+    [
+      -0.6379566900560816,
+      1.1283840331665325,
+      -0.7565903103142749,
+      0.6947612646599484,
+      0.8808502531751592
+    ],
+    [
+      1.5675045274844206,
+      0.37894601915270176,
+      -0.8537330286682182,
+      -0.45908755508720783,
+      -0.5937014389451124
+    ],
+    [
+      -0.6379566900566049,
+      -0.7515754353317115,
+      0.5309478526522954,
+      0.8236587082171115,
+      0.9403614316482853
+    ],
+    [
+      1.5675045274844872,
+      -0.43480093941930026,
+      1.1041347922199252,
+      -0.09707333982398997,
+      -0.34819085302177477
+    ],
+    [
+      1.5675045274844124,
+      -0.15313043078743763,
+      -0.4313284912245539,
+      1.1083245626372884,
+      1.0608118339223385
+    ]
+  ],
+  "rotulos": [
+    4,
+    7,
+    1,
+    0,
+    5,
+    6,
+    2,
+    3
+  ],
+  "nomes": {
+    "4": "Uso A",
+    "7": "Uso B",
+    "1": "Uso C",
+    "0": "Uso D",
+    "5": "Uso E",
+    "6": "Uso F",
+    "2": "Uso G",
+    "3": "Uso H"
+  },
+  "corte_fronteira": 0.9,
+  "entrada": [
+    "fim_de_semana",
+    "hora_cos",
+    "hora_sin",
+    "log_distancia",
+    "log_duracao"
+  ],
+  "perfil": {
+    "Uso A": {
+      "Registros": "120.054",
+      "% da base": "12,1%",
+      "member_casual (mais frequente)": "member (92%)",
+      "start_lat (mediana)": "40,74",
+      "start_lng (mediana)": "-73,98",
+      "rideable_type (mais frequente)": "classic_bike (63%)",
+      "duracao_min (mediana)": "5,38"
+    },
+    "Uso B": {
+      "Registros": "164.466",
+      "% da base": "16,5%",
+      "member_casual (mais frequente)": "member (86%)",
+      "start_lat (mediana)": "40,74",
+      "start_lng (mediana)": "-73,98",
+      "rideable_type (mais frequente)": "classic_bike (58%)",
+      "duracao_min (mediana)": "6,66"
+    },
+    "Uso C": {
+      "Registros": "150.552",
+      "% da base": "15,1%",
+      "member_casual (mais frequente)": "member (86%)",
+      "start_lat (mediana)": "40,74",
+      "start_lng (mediana)": "-73,98",
+      "rideable_type (mais frequente)": "classic_bike (62%)",
+      "duracao_min (mediana)": "6,44"
+    },
+    "Uso D": {
+      "Registros": "110.796",
+      "% da base": "11,1%",
+      "member_casual (mais frequente)": "member (81%)",
+      "start_lat (mediana)": "40,74",
+      "start_lng (mediana)": "-73,98",
+      "rideable_type (mais frequente)": "classic_bike (52%)",
+      "duracao_min (mediana)": "16,81"
+    },
+    "Uso E": {
+      "Registros": "98.764",
+      "% da base": "9,9%",
+      "member_casual (mais frequente)": "member (79%)",
+      "start_lat (mediana)": "40,74",
+      "start_lng (mediana)": "-73,98",
+      "rideable_type (mais frequente)": "classic_bike (67%)",
+      "duracao_min (mediana)": "7,05"
+    },
+    "Uso F": {
+      "Registros": "160.869",
+      "% da base": "16,2%",
+      "member_casual (mais frequente)": "member (78%)",
+      "start_lat (mediana)": "40,74",
+      "start_lng (mediana)": "-73,98",
+      "rideable_type (mais frequente)": "classic_bike (51%)",
+      "duracao_min (mediana)": "18,99"
+    },
+    "Uso G": {
+      "Registros": "88.701",
+      "% da base": "8,9%",
+      "member_casual (mais frequente)": "member (74%)",
+      "start_lat (mediana)": "40,74",
+      "start_lng (mediana)": "-73,98",
+      "rideable_type (mais frequente)": "classic_bike (63%)",
+      "duracao_min (mediana)": "9,45"
+    },
+    "Uso H": {
+      "Registros": "100.169",
+      "% da base": "10,1%",
+      "member_casual (mais frequente)": "member (60%)",
+      "start_lat (mediana)": "40,74",
+      "start_lng (mediana)": "-73,98",
+      "rideable_type (mais frequente)": "classic_bike (58%)",
+      "duracao_min (mediana)": "24,59"
+    }
+  }
+}

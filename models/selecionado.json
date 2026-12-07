@@ -1,0 +1,31 @@
+{
+  "modelo": "k-means",
+  "params": "{'init': 'k-means++', 'n_clusters': 8}",
+  "configuracao": "init k-means++",
+  "grupos": 8,
+  "silhueta": 0.27411874630347355,
+  "maior_grupo": 0.16539701982459262,
+  "ruido": 0.0,
+  "arquivo": "model_k_means.joblib",
+  "registros": 994371,
+  "colunas": 5,
+  "variaveis": 5,
+  "onehot": 0,
+  "remover": [],
+  "configuracoes": 10,
+  "aprovadas": 10,
+  "sem_aprovacao": [],
+  "amostra_silhueta": 10000,
+  "negativos": 0.0149,
+  "nomes": [
+    "Uso A",
+    "Uso B",
+    "Uso C",
+    "Uso D",
+    "Uso E",
+    "Uso F",
+    "Uso G",
+    "Uso H"
+  ],
+  "escalas": {}
+}

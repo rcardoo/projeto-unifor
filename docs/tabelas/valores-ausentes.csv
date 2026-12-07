@@ -1,0 +1,14 @@
+variavel;qnt;vazias;percentual;na_analise
+end_station_name;996123;3877;0.39;True
+end_station_id;996123;3877;0.39;True
+end_lng;996134;3866;0.39;True
+end_lat;996134;3866;0.39;True
+start_station_name;999852;148;0.01;True
+start_lat;999852;148;0.01;True
+start_station_id;999852;148;0.01;True
+start_lng;999852;148;0.01;True
+ride_id;1000000;0;0.0;True
+ended_at;1000000;0;0.0;True
+started_at;1000000;0;0.0;True
+rideable_type;1000000;0;0.0;True
+member_casual;1000000;0;0.0;True

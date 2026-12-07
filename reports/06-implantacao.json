@@ -1,0 +1,196 @@
+{
+  "modelo": {
+    "modelo": "k-means",
+    "params": "{'init': 'k-means++', 'n_clusters': 8}",
+    "grupos": 8,
+    "silhueta": 0.27411874630347355,
+    "arquivo": "model_k_means.joblib"
+  },
+  "metodo": "predict do modelo",
+  "aprovado_05": true,
+  "conferencias": {
+    "preprocessamento": true,
+    "colunas_03": 5,
+    "colunas_modelo": 5,
+    "codigo_app": true,
+    "concordancia": 1.0,
+    "concordancia_centro": 0.9989088579614651
+  },
+  "corte_fronteira": 0.9,
+  "fronteira": [
+    {
+      "Segmento": "Uso A",
+      "Registros": 120054,
+      "Razão mediana": 0.4851394074266519,
+      "Acima do corte": 0.08309594016026121
+    },
+    {
+      "Segmento": "Uso B",
+      "Registros": 164466,
+      "Razão mediana": 0.6403897169095631,
+      "Acima do corte": 0.13386353410431334
+    },
+    {
+      "Segmento": "Uso C",
+      "Registros": 150552,
+      "Razão mediana": 0.596867008766705,
+      "Acima do corte": 0.11610606302141453
+    },
+    {
+      "Segmento": "Uso D",
+      "Registros": 110796,
+      "Razão mediana": 0.5707293199565933,
+      "Acima do corte": 0.10748582981335066
+    },
+    {
+      "Segmento": "Uso E",
+      "Registros": 98764,
+      "Razão mediana": 0.6075120586653322,
+      "Acima do corte": 0.1086934510550403
+    },
+    {
+      "Segmento": "Uso F",
+      "Registros": 160869,
+      "Razão mediana": 0.5648125795914971,
+      "Acima do corte": 0.10068440781008149
+    },
+    {
+      "Segmento": "Uso G",
+      "Registros": 88701,
+      "Razão mediana": 0.6460481669502846,
+      "Acima do corte": 0.1148803282939313
+    },
+    {
+      "Segmento": "Uso H",
+      "Registros": 100169,
+      "Razão mediana": 0.6202821717331691,
+      "Acima do corte": 0.1080174505086404
+    },
+    {
+      "Segmento": "Base",
+      "Registros": 994371,
+      "Razão mediana": 0.5918800249359168,
+      "Acima do corte": 0.10994186274539382
+    }
+  ],
+  "exemplos": [
+    {
+      "exemplo": "típico do Uso A",
+      "fim_de_semana": 0,
+      "hora_cos": -0.6723668074346679,
+      "hora_sin": 0.7402181274868322,
+      "log_distancia": 0.6319825520940615,
+      "log_duracao": 1.6069180736386333,
+      "segmento": "Uso A",
+      "razao_fronteira": 0.071,
+      "revisar": false,
+      "motivo": ""
+    },
+    {
+      "exemplo": "típico do Uso B",
+      "fim_de_semana": 0,
+      "hora_cos": -0.6560590289905073,
+      "hora_sin": -0.754709580222772,
+      "log_distancia": 0.6372018556051379,
+      "log_duracao": 1.8623732485560465,
+      "segmento": "Uso B",
+      "razao_fronteira": 0.069,
+      "revisar": false,
+      "motivo": ""
+    },
+    {
+      "exemplo": "típico do Uso C",
+      "fim_de_semana": 0,
+      "hora_cos": 0.551936985312058,
+      "hora_sin": -0.8338858220671682,
+      "log_distancia": 0.6509192031238814,
+      "log_duracao": 1.8092473280102817,
+      "segmento": "Uso C",
+      "razao_fronteira": 0.103,
+      "revisar": false,
+      "motivo": ""
+    },
+    {
+      "exemplo": "típico do Uso D",
+      "fim_de_semana": 0,
+      "hora_cos": -0.8681988144891424,
+      "hora_sin": 0.496216503675208,
+      "log_distancia": 1.3948220793418695,
+      "log_duracao": 2.902241770466639,
+      "segmento": "Uso D",
+      "razao_fronteira": 0.123,
+      "revisar": false,
+      "motivo": ""
+    },
+    {
+      "exemplo": "típico do Uso E",
+      "fim_de_semana": 1,
+      "hora_cos": -0.9935718556765876,
+      "hora_sin": -0.1132032137679066,
+      "log_distancia": 0.63529105241164,
+      "log_duracao": 1.914186028011674,
+      "segmento": "Uso E",
+      "razao_fronteira": 0.14,
+      "revisar": false,
+      "motivo": ""
+    },
+    {
+      "exemplo": "típico do Uso F",
+      "fim_de_semana": 0,
+      "hora_cos": 0.0479781285213443,
+      "hora_sin": -0.9988483864849508,
+      "log_distancia": 1.406463389120456,
+      "log_duracao": 3.0207467855487016,
+      "segmento": "Uso F",
+      "razao_fronteira": 0.104,
+      "revisar": false,
+      "motivo": ""
+    },
+    {
+      "exemplo": "típico do Uso G",
+      "fim_de_semana": 1,
+      "hora_cos": 0.5000000000000001,
+      "hora_sin": -0.8660254037844386,
+      "log_distancia": 0.7724880473705145,
+      "log_duracao": 2.2108334075651257,
+      "segmento": "Uso G",
+      "razao_fronteira": 0.17,
+      "revisar": false,
+      "motivo": ""
+    },
+    {
+      "exemplo": "típico do Uso H",
+      "fim_de_semana": 1,
+      "hora_cos": -0.7489557207890024,
+      "hora_sin": -0.6626200482157372,
+      "log_distancia": 1.471507174818505,
+      "log_duracao": 3.2714613173414087,
+      "segmento": "Uso H",
+      "razao_fronteira": 0.198,
+      "revisar": false,
+      "motivo": ""
+    }
+  ],
+  "entrada": [
+    "fim_de_semana",
+    "hora_cos",
+    "hora_sin",
+    "log_distancia",
+    "log_duracao"
+  ],
+  "colunas": [
+    "fim_de_semana",
+    "hora_sin",
+    "hora_cos",
+    "log_duracao",
+    "log_distancia"
+  ],
+  "linha_de_base": {
+    "psi": "zero por definição: a base de treino é a referência (models/linha_de_base.json)",
+    "composicao": "Uso A 12,1% · Uso B 16,5% · Uso C 15,1% · Uso D 11,1% · Uso E 9,9% · Uso F 16,2% · Uso G 8,9% · Uso H 10,1%",
+    "fronteira": "11,0% da base com razão ≥ 0,90",
+    "silhueta": "0,274",
+    "volume": "994.371 registros na base de treino"
+  },
+  "registros": 994371
+}

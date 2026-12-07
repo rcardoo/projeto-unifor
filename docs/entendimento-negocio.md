@@ -3,13 +3,13 @@
 ???+ abstract "Fase 1: Preparação do ambiente"
     - [ ] Criar repositório gitlab
     - [ ] Instalar ferramentas do projeto
-    
+
 
 ???+ abstract "Fase 2: Entendimento de negócio"
     - [ ] Elaborar projeto inicial
     - [ ] Produzir relatório mineração dos dados
 
-???+ abstract "Fase 3: Entendimento dos dados"    
+???+ abstract "Fase 3: Entendimento dos dados"
     - [ ] Gerar conjunto de dados
     - [ ] Produzir relatório qualidade dos dados
     - [ ] Realizar descrição dos dados
@@ -65,7 +65,7 @@ Um time técnico é responsável por garantir a eficiência e a qualidade de pro
 #### Esecialistas de negócio
 Especialistas de negócios são indivíduos altamente qualificados que têm um conhecimento profundo da indústria e das operações de negócios da área. Eles trabalham em colaboração com equipes de tecnologia de dados para identificar oportunidades de melhoria em processos e tomar decisões informadas com base em dados. Eles também ajudam a definir objetivos e métricas claras para o projeto de dados, garantindo que ele esteja alinhado à estratégia de negócios geral da área. A presença de especialistas de negócios é crucial em projetos de dados, pois eles ajudam a garantir que os resultados sejam valiosos e relevantes para a empresa. Abaixo segue o time de especialistas para esse projeto:
 
-<span style="color:red">**Adicione um texto**</span>
+Para o projeto, os especialistas são a equipe de Operações (rebalanceamento), o Marketing (assinaturas) e a área de Expansão, que recebem as respostas e validam se os tipos de uso fazem sentido no dia a dia.
 
 |Nome    |Cargo/ Função|E-mail|
 |:-------|:------------|:-----|
@@ -83,16 +83,19 @@ A equipe de infraestrutura é responsável por fornecer a base tecnológica nece
 |Membro da infraestrutura 3| Devops | infra3@exemplo.com|
 
 #### Recursos financeiros
-<span style="color:red">**Adicione um texto**</span>
+O projeto usa só dados públicos e ferramentas abertas (Python e bibliotecas livres) numa máquina local. O custo é o tempo da equipe; não há licença nem infraestrutura paga.
 
 ### Requisitos do projeto
 A análise de requisitos é uma etapa iterativa e pode exigir várias revisões para garantir que todos os requisitos sejam cobertos e validados pelos stakeholders. Além disso, é importante manter uma comunicação clara e frequente com todas as partes interessadas para garantir que todos os requisitos sejam identificados e considerados no projeto.
 
 #### Necessidades de negócio
-<span style="color:red">**Adicione um texto**</span>
+Saber que tipos de uso existem e onde e quando cada um acontece, para (1) rotear os caminhões de redistribuição, (2) oferecer assinatura aos casuais que já usam como membros e (3) escolher onde abrir estações.
 
 #### Requisitos funcionais
-<span style="color:red">**Adicione um texto**</span>
+- Classificar cada viagem em um tipo de uso e reclassificar viagens novas (notebook 06 e aplicação).
+- Entregar, por tipo de uso, as estações e horários de maior saída e chegada.
+- Entregar o saldo de bicicletas por estação no pico da manhã e da tarde.
+- Entregar a lista de estações onde casuais têm comportamento de membro e o mapa de uso por região.
 
 #### Requisitos técnicos
 No que tange ao campo ciência de dados dentro de projetos que envolvem essa área, almeja-se extrair insights significativos sobre os dados do projeto, para os interessados das áreas de negócio, utilizando-se uma abordagem multidisciplinar que combina princípios e práticas das áreas de matemática, estatística, inteligência artificial e engenharia da computação.
@@ -107,7 +110,7 @@ No que tange ao campo ciência de dados dentro de projetos que envolvem essa ár
 |:material-bookshelf: Bibliotecas|Pandas, numpy Scrapy, Selenium, requests, scikit-learn, Matplotlib, Seaborn, Plotly, Folium.|
 
 #### Requisitos de dados
-<span style="color:red">**Adicione um texto**</span>
+Viagens individuais da Citi Bike com início, fim, estações, coordenadas e tipo de usuário. Para a redistribuição ficar completa: capacidade e ocupação das docas (feed GBFS).
 
 ### Riscos
 Os projetos de ciência de dados apresentam alguns riscos que devem ser considerados e gerenciados para garantir o sucesso do projeto. Alguns dos riscos mais comuns incluem:
@@ -121,10 +124,10 @@ Os projetos de ciência de dados apresentam alguns riscos que devem ser consider
 É importante identificar e gerenciar estes riscos com antecedência para garantir o sucesso do projeto de ciência de dados.
 
 ### Análise custo-benefício
-<span style="color:red">**Adicione um texto**</span>
+O custo é baixo (dados públicos, ferramentas livres). O benefício é operacional: caminhões enviados aonde o saldo é negativo no horário certo, uma campanha de assinatura focada em ~39% das viagens de casuais, que já se parecem com as de membros, e um critério objetivo para escolher as próximas estações.
 
 ## Mineração de dados
-<span style="color:red">**Adicione um texto**</span>
+A mineração parte do arquivo bruto de viagens, cria as variáveis de uso (quando e quanto), agrupa as viagens com k-means em 8 tipos de uso e cruza o resultado com as estações e o rótulo `member_casual`, que fica reservado para a interpretação.
 
 Após as transformações, os dados são armazenados no Data Warehouse corporativo para que outros profissionais envolvidos no projeto possam consumir os dados e atuar nas respectivas especialidades:
 

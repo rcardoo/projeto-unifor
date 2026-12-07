@@ -1,0 +1,14 @@
+variavel;descricao;valores;Tipo;papel
+ride_id;Código único da viagem;[];Nominal;identificador
+rideable_type;Tipo de bicicleta usada: clássica ou elétrica;['classic_bike', 'electric_bike'];Nominal;atributo
+started_at;Data e hora em que a bicicleta foi retirada (horário de Nova York);['2023-03-18T16:08:13.698000', '2023-05-14T19:59:59.741000'];Temporal;atributo
+ended_at;Data e hora em que a bicicleta foi devolvida;['2023-05-01T00:00:07.115000', '2023-05-31T22:54:43.563000'];Temporal;atributo
+start_station_name;Nome da estação de retirada;[];Nominal;identificador
+start_station_id;Código da estação de retirada;[];Nominal;identificador
+end_station_name;Nome da estação de devolução (vazio quando a elétrica foi deixada fora de estação);[];Nominal;identificador
+end_station_id;Código da estação de devolução;[];Nominal;identificador
+start_lat;Latitude do ponto de retirada (graus);[40.633385, 40.88226];Contínua;atributo
+start_lng;Longitude do ponto de retirada (graus);[-74.026823, -73.88145];Contínua;atributo
+end_lat;Latitude do ponto de devolução (graus);[40.633385, 40.88226];Contínua;atributo
+end_lng;Longitude do ponto de devolução (graus);[-74.066921, -73.88145];Contínua;atributo
+member_casual;"Tipo de usuário: membro (assinante anual) ou casual (passe avulso/diário). Fica fora do agrupamento; serve para interpretar os grupos";['casual', 'member'];Nominal;reservada

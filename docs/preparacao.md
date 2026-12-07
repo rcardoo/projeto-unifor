@@ -34,20 +34,19 @@ flowchart TD
 | Camada | Diretório | Papel |
 |:---|:---|:---|
 | Bruta | `data/raw` | cópia imutável da origem |
-| Curada | `data/processed/<base curada>` | colunas selecionadas, tipadas e limpas |
+| Curada | `data/processed/202305-citibike-tripdata_1_tratado.csv` | colunas selecionadas, tipadas e limpas (notebook 02) |
 | Agregada | `data/processed/<agregados>` | um agregado por objetivo de negócio |
+| Pré-processada | `data/processed/202305-citibike-tripdata_1_preparada.csv` | numéricas e ordinais transformadas, nominais em *one-hot* (notebook 03) |
 
 ## Materialização da camada bruta
 
-<span style="color:red">**Explique como a origem é copiada para `data/raw`: em que
-granularidade, em que formato e por quê.**</span>
+O arquivo CSV da Citi Bike é copiado como está para `data/raw`, um arquivo por parte do mês, sem conversão. A camada bruta fica igual à origem, e a conferência é o hash.
 
 ```
-data/raw/nome_do_arquivo_particao=valor.parquet
+data/raw/202305-citibike-tripdata_1.csv
 ```
 
-<span style="color:red">**Diga se a operação é idempotente e o que garante isso (manifesto,
-arquivo de controle, conferência de contagem contra a origem).**</span>
+É idempotente: `references/ingestao.json` guarda o sha256 do arquivo (`2238d0e9…`), linhas (1.000.000) e colunas (13). Uma nova ingestão do mesmo arquivo é conferida contra esse manifesto.
 
 !!! note "Decisão técnica (opcional)"
     Use um bloco como este para registrar uma escolha de implementação não óbvia —
@@ -55,14 +54,16 @@ arquivo de controle, conferência de contagem contra a origem).**</span>
 
 ## Regras de limpeza
 
-<span style="color:red">**Indique onde as regras estão implementadas e se são aplicadas em
-uma única passada.**</span>
+As regras estão implementadas em `notebooks/02-ajustes-dados.ipynb` e são aplicadas em uma única passada sobre `data/raw/202305-citibike-tripdata_1.csv`, sem alterá-la. A base tratada vai para `data/processed/202305-citibike-tripdata_1_tratado.csv`, e o efeito de cada regra fica em `reports/tables/preparacao/02-ajustes.csv`.
 
 | # | Regra | Motivo |
 |:-:|:---|:---|
-| 1 | &lt;o que a regra faz&gt; | &lt;por que ela é necessária&gt; |
-| 2 | &lt;o que a regra faz&gt; | &lt;por que ela é necessária&gt; |
-| 3 | &lt;o que a regra faz&gt; | &lt;por que ela é necessária&gt; |
+| 1 | started_at em data | O CSV traz a hora de retirada como texto; sem converter não há hora, dia da semana nem duração. |
+| 2 | ended_at em data | A hora de devolução vem como texto; é preciso data para calcular a duração da viagem. |
+| 3 | Remover viagens sem origem ou sem destino | 0,39% das viagens não têm estação ou coordenada final (bicicleta perdida, roubada ou deixada fora do sistema) e 0,01% não têm origem. Sem as duas pontas não há distância nem saldo por estação, que são a base da pergunta. |
+| 4 | Duração da viagem em minutos | A duração é o primeiro traço do tipo de uso: trajeto curto de deslocamento × passeio longo. A base não a traz pronta. |
+| 5 | Remover viagens inválidas ou fora do período | Menos de 1 min é retirada desistida ou rebalanceamento; mais de 3 h (0,3%) é falha de devolução (cauda até 50 dias). As 120 viagens iniciadas antes de maio são registros residuais: o período analisado é 01 a 14/05/2023. |
+| 6 | Variáveis de uso: quando, quanto e como | A base só traz carimbos de tempo e coordenadas; o tipo de uso está em quando (hora, dia, fim de semana), quanto (duração, distância) e como (velocidade, ida e volta, elétrica). A hora vira seno/cosseno porque é cíclica, e duração/distância viram log pela cauda longa vista na EDA. Velocidade limitada a 40 km/h (acima disso é erro de GPS). |
 
 ??? note "Regras que costumam aparecer aqui"
     - seleção das colunas que sustentam os objetivos, para reduzir uma tabela larga a um
@@ -74,9 +75,23 @@ uma única passada.**</span>
     - renomeação de rótulos longos, para que gráficos e tabelas fiquem legíveis;
     - derivação de colunas novas a partir das existentes.
 
-<span style="color:red">**Se houver dicionário de dados, diga onde ele fica e se registra a
-expressão que origina cada coluna curada — é o que mantém a rastreabilidade até o campo
-bruto.**</span>
+O dicionário fica em `references/dicionario.json` (exportado em `data/processed/dicionario.csv`). As colunas derivadas têm a expressão registrada nas regras de `references/regras-limpeza.json`.
+
+## O pré-processamento
+
+O notebook 03 prepara a base tratada para algoritmos baseados em distância. As colunas
+são separadas pelo tipo declarado no dicionário de dados do notebook 00, e cada bloco
+recebe a sua transformação. A entrada é `data/processed/202305-citibike-tripdata_1_tratado.csv`.
+
+| Bloco | Colunas | Na base preparada | Transformação |
+|:---|---:|---:|:---|
+| Numéricas | 5 | 5 | `StandardScaler`: média 0 e desvio padrão 1 |
+| Temporais | 2 | 0 | Descartadas: o tempo não entra na distância entre os registros |
+| Fora do modelo | 11 | 0 | Identificadores, reservadas e removidas: ride_id, start_station_name, start_station_id, end_station_name, end_station_id, member_casual, rideable_type, start_lat, start_lng, end_lat, end_lng |
+
+São **5 colunas** em `data/processed/202305-citibike-tripdata_1_preparada.csv`, para 994.371 registros. Identificadores e reservadas ficam em `data/processed/202305-citibike-tripdata_1_preparada_fora_do_modelo.csv`, na mesma ordem das linhas, para a avaliação.
+
+As numéricas foram padronizadas (z-score) para que hora, fim de semana, duração e distância pesem igual no k-means. Duração e distância foram para log por causa da cauda longa, e a hora para seno/cosseno por ser cíclica. Coordenadas e tipo de bicicleta ficaram fora. Fica em aberto: a estação, que entra só na leitura dos segmentos, e a ocupação das docas, que a base não tem.
 
 ## Conferências
 
@@ -101,9 +116,7 @@ A coluna **Objetivo** referencia a numeração dos [critérios de sucesso](crite
 
 ## Tratamento de outliers
 
-<span style="color:red">**Declare se os valores extremos são legítimos, se foram removidos
-ou mantidos, e o que é usado onde o extremo distorce a leitura (mediana, corte por quantil,
-escala logarítmica).**</span>
+Os extremos de coordenada são estações reais e foram mantidos. Na duração, < 1 min e > 3 h foram removidos como falha. O restante da cauda (passeios longos) é legítimo e foi mantido, com log de duração e de distância no modelo e mediana nas descrições.
 
 ## Reprodução
 

@@ -1,0 +1,9 @@
+Segmento;Registros;% da base;% member_casual = member;start_lat (mediana);start_lng (mediana);rideable_type (mais frequente);duracao_min (mediana);member_casual (mais frequente);hora (mediana);fim_de_semana (mediana);distancia_km (mediana)
+Uso A;120.054;12,1%;91,5%;40,74;-73,98;classic_bike (63%);5,38;member (92%);8;0;0,90
+Uso B;164.466;16,5%;86,1%;40,74;-73,98;classic_bike (58%);6,66;member (86%);15;0;0,93
+Uso C;150.552;15,1%;85,6%;40,74;-73,98;classic_bike (62%);6,44;member (86%);19;0;0,94
+Uso D;110.796;11,1%;81,5%;40,74;-73,98;classic_bike (52%);16,81;member (81%);9;0;2,79
+Uso E;98.764;9,9%;79,1%;40,74;-73,98;classic_bike (67%);7,05;member (79%);12;1;0,95
+Uso F;160.869;16,2%;77,9%;40,74;-73,98;classic_bike (51%);18,99;member (78%);17;0;2,93
+Uso G;88.701;8,9%;74,5%;40,74;-73,98;classic_bike (63%);9,45;member (74%);18;1;1,17
+Uso H;100.169;10,1%;60,3%;40,74;-73,98;classic_bike (58%);24,59;member (60%);14;1;3,28

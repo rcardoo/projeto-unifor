@@ -185,3 +185,18 @@ cython_debug/
 
 # ruff
 .ruff_cache/
+
+### Arquivos acima de 100 MB (acrescentados pelo BEDA) ###
+# O GitHub recusa o push de arquivos maiores que 100 MB. Eles ficam no disco, fora do Git;
+# a origem e o hash das bases carregadas ficam em data/raw/manifesto_carga.json.
+/data/processed/202305-citibike-tripdata_1_colunas_selecionadas.csv
+/data/processed/202305-citibike-tripdata_1_preparada_fora_do_modelo.csv
+/data/processed/202305-citibike-tripdata_1_tratado.csv
+/data/raw/202305-citibike-tripdata_1.csv
+
+### Derivados acima de 5 MB (regra do check-added-large-files) ###
+# Saem dos notebooks 02, 03 e 06 a partir de data/raw: refaça com `uv run invoke notebooks`.
+/data/processed/202305-citibike-tripdata_1_preparada.csv
+/data/processed/202305-citibike-tripdata_1_preparada_pca.csv
+/data/processed/segmentos.csv
+/models/referencia.csv

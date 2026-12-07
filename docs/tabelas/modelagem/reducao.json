@@ -1,0 +1,20 @@
+{
+  "colunas": 5,
+  "variaveis": 5,
+  "registros": 994371,
+  "variancia_alvo": 0.9,
+  "componentes": 4,
+  "variancia": 0.9351333846256153,
+  "pc": [
+    0.3376386386015006,
+    0.2607540052017975
+  ],
+  "umap": false,
+  "umap_componentes": null,
+  "umap_r2": null,
+  "em_ambos": [],
+  "top": 15,
+  "bases": [
+    "data/processed/202305-citibike-tripdata_1_preparada_pca.csv"
+  ]
+}

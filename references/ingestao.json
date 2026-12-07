@@ -1,0 +1,19 @@
+{
+  "fontes": [
+    {
+      "arquivo": "data/raw/202305-citibike-tripdata_1.csv",
+      "url": "",
+      "referencia": "Citi Bike / Lyft (2023). Citi Bike System Data, viagens de maio de 2023 (202305-citibike-tripdata). https://citibikenyc.com/system-data",
+      "licenca": "Citi Bike Data License Agreement: uso livre com citação",
+      "periodo": "maio de 2023",
+      "aba": "",
+      "linhas": 1000000,
+      "colunas": 13,
+      "sha256": "2238d0e9408f1615d8a4267d98261089611f1b1a05ade217e9070db94c799233",
+      "leitura": {
+        "formato": "csv",
+        "sep": ","
+      }
+    }
+  ]
+}

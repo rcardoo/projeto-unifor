@@ -1,0 +1,81 @@
+tipo_de_uso;posicao;estacao_saida;saidas;estacao_chegada;chegadas
+A · Curta da manhã (dia útil);1;W 31 St & 7 Ave;747;Broadway & E 14 St;871
+A · Curta da manhã (dia útil);2;6 Ave & W 33 St;631;E 47 St & Park Ave;861
+A · Curta da manhã (dia útil);3;W 41 St & 8 Ave;520;Broadway & W 25 St;795
+A · Curta da manhã (dia útil);4;1 Ave & E 68 St;512;Lafayette St & E 8 St;783
+A · Curta da manhã (dia útil);5;Broadway & W 58 St;491;W 18 St & 6 Ave;770
+A · Curta da manhã (dia útil);6;E 33 St & 1 Ave;490;E 17 St & Broadway;765
+A · Curta da manhã (dia útil);7;Broadway & W 41 St;486;1 Ave & E 68 St;749
+A · Curta da manhã (dia útil);8;E 47 St & Park Ave;473;E 27 St & 1 Ave;739
+A · Curta da manhã (dia útil);9;E 40 St & Park Ave;464;E 40 St & Park Ave;702
+A · Curta da manhã (dia útil);10;W 21 St & 6 Ave;456;E 48 St & 5 Ave;694
+B · Curta da tarde (dia útil);1;North Moore St & Greenwich St;912;W 31 St & 7 Ave;1319
+B · Curta da tarde (dia útil);2;University Pl & E 14 St;835;6 Ave & W 33 St;1230
+B · Curta da tarde (dia útil);3;W 21 St & 6 Ave;784;University Pl & E 14 St;1224
+B · Curta da tarde (dia útil);4;Broadway & W 25 St;704;Broadway & E 14 St;991
+B · Curta da tarde (dia útil);5;Broadway & W 58 St;688;Broadway & W 25 St;965
+B · Curta da tarde (dia útil);6;6 Ave & W 33 St;597;Broadway & W 58 St;913
+B · Curta da tarde (dia útil);7;E 17 St & Broadway;591;E 17 St & Broadway;886
+B · Curta da tarde (dia útil);8;1 Ave & E 68 St;589;E 40 St & Park Ave;881
+B · Curta da tarde (dia útil);9;Broadway & E 14 St;581;8 Ave & W 38 St;844
+B · Curta da tarde (dia útil);10;Broadway & E 21 St;578;11 Ave & W 41 St;835
+C · Curta da noite (dia útil);1;Broadway & E 14 St;694;Broadway & E 14 St;963
+C · Curta da noite (dia útil);2;University Pl & E 14 St;639;11 Ave & W 41 St;917
+C · Curta da noite (dia útil);3;6 Ave & W 33 St;634;6 Ave & W 33 St;886
+C · Curta da noite (dia útil);4;Ave A & E 14 St;609;University Pl & E 14 St;859
+C · Curta da noite (dia útil);5;E 17 St & Broadway;545;9 Ave & W 22 St;759
+C · Curta da noite (dia útil);6;W 21 St & 6 Ave;533;E 2 St & Avenue B;666
+C · Curta da noite (dia útil);7;11 Ave & W 41 St;527;Vesey Pl & River Terrace;662
+C · Curta da noite (dia útil);8;N 6 St & Bedford Ave;499;W 15 St & 6 Ave;655
+C · Curta da noite (dia útil);9;Lafayette St & E 8 St;493;W 31 St & 7 Ave;650
+C · Curta da noite (dia útil);10;Broadway & W 25 St;485;E 1 St & 1 Ave;641
+D · Deslocamento longo da manhã;1;1 Ave & E 68 St;589;1 Ave & E 68 St;1365
+D · Deslocamento longo da manhã;2;12 Ave & W 40 St;554;E 47 St & Park Ave;933
+D · Deslocamento longo da manhã;3;Grand Army Plaza & Central Park S;480;Grand Army Plaza & Central Park S;848
+D · Deslocamento longo da manhã;4;West End Ave & W 60 St;447;10 Ave & W 14 St;814
+D · Deslocamento longo da manhã;5;Central Park W & W 91 St;435;Broadway & W 58 St;809
+D · Deslocamento longo da manhã;6;Broadway & W 58 St;428;7 Ave & Central Park South;754
+D · Deslocamento longo da manhã;7;West St & Chambers St;421;E 40 St & Park Ave;727
+D · Deslocamento longo da manhã;8;E 72 St & York Ave;420;West St & Liberty St;674
+D · Deslocamento longo da manhã;9;Central Park S & 6 Ave;413;W 34 St & 11 Ave;649
+D · Deslocamento longo da manhã;10;Columbus Ave & W 72 St;403;E 72 St & York Ave;640
+E · Curta de fim de semana;1;7 Ave & Central Park South;441;Broadway & E 14 St;763
+E · Curta de fim de semana;2;W 21 St & 6 Ave;417;E 17 St & Broadway;671
+E · Curta de fim de semana;3;E 17 St & Broadway;400;Columbus Ave & W 72 St;601
+E · Curta de fim de semana;4;Broadway & W 58 St;397;7 Ave & Central Park South;597
+E · Curta de fim de semana;5;Broadway & W 61 St;396;Broadway & W 58 St;586
+E · Curta de fim de semana;6;Broadway & E 14 St;391;University Pl & E 14 St;581
+E · Curta de fim de semana;7;Columbus Ave & W 72 St;382;Broadway & W 25 St;568
+E · Curta de fim de semana;8;5 Ave & E 72 St;366;5 Ave & E 72 St;536
+E · Curta de fim de semana;9;University Pl & E 14 St;352;W 15 St & 6 Ave;502
+E · Curta de fim de semana;10;Ave A & E 14 St;318;9 Ave & W 22 St;477
+F · Deslocamento longo do fim da tarde;1;West St & Chambers St;1028;12 Ave & W 40 St;1141
+F · Deslocamento longo do fim da tarde;2;1 Ave & E 68 St;843;10 Ave & W 14 St;1123
+F · Deslocamento longo do fim da tarde;3;10 Ave & W 14 St;822;West St & Liberty St;950
+F · Deslocamento longo do fim da tarde;4;12 Ave & W 40 St;786;11 Ave & W 41 St;890
+F · Deslocamento longo do fim da tarde;5;Vesey Pl & River Terrace;683;Columbus Ave & W 72 St;882
+F · Deslocamento longo do fim da tarde;6;West St & Liberty St;677;Riverside Blvd & W 67 St;881
+F · Deslocamento longo do fim da tarde;7;Broadway & W 58 St;659;Broadway & W 58 St;876
+F · Deslocamento longo do fim da tarde;8;Pier 40 - Hudson River Park;626;West End Ave & W 60 St;866
+F · Deslocamento longo do fim da tarde;9;Columbus Ave & W 72 St;621;Amsterdam Ave & W 73 St;823
+F · Deslocamento longo do fim da tarde;10;E 40 St & Park Ave;558;Pier 40 - Hudson River Park;819
+G · Fim de semana à noite;1;Broadway & E 14 St;363;University Pl & E 14 St;505
+G · Fim de semana à noite;2;7 Ave & Central Park South;345;Broadway & E 14 St;498
+G · Fim de semana à noite;3;Broadway & W 58 St;336;11 Ave & W 41 St;479
+G · Fim de semana à noite;4;University Pl & E 14 St;331;9 Ave & W 22 St;456
+G · Fim de semana à noite;5;Cleveland Pl & Spring St;318;6 Ave & W 33 St;427
+G · Fim de semana à noite;6;10 Ave & W 14 St;303;1 Ave & E 18 St;413
+G · Fim de semana à noite;7;Broadway & W 61 St;303;Pier 40 - Hudson River Park;410
+G · Fim de semana à noite;8;Pier 40 - Hudson River Park;303;Broadway & W 58 St;400
+G · Fim de semana à noite;9;Columbus Ave & W 72 St;298;7 Ave S & Bleecker St;391
+G · Fim de semana à noite;10;5 Ave & E 72 St;297;E 13 St & 2 Ave;390
+H · Passeio de fim de semana;1;12 Ave & W 40 St;846;10 Ave & W 14 St;1291
+H · Passeio de fim de semana;2;10 Ave & W 14 St;813;12 Ave & W 40 St;1218
+H · Passeio de fim de semana;3;7 Ave & Central Park South;710;7 Ave & Central Park South;1169
+H · Passeio de fim de semana;4;Pier 40 - Hudson River Park;584;West St & Liberty St;980
+H · Passeio de fim de semana;5;Grand Army Plaza & Central Park S;575;Broadway & W 58 St;890
+H · Passeio de fim de semana;6;West St & Liberty St;545;Pier 40 - Hudson River Park;799
+H · Passeio de fim de semana;7;Broadway & W 58 St;522;Grand Army Plaza & Central Park S;791
+H · Passeio de fim de semana;8;Riverside Blvd & W 67 St;489;5 Ave & E 72 St;701
+H · Passeio de fim de semana;9;5 Ave & E 87 St;486;Central Park North & Adam Clayton Powell Blvd;696
+H · Passeio de fim de semana;10;Columbus Ave & W 72 St;448;Central Park West & W 68 St;679
