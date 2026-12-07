@@ -20,10 +20,3 @@ repos:
       - id: ruff
         args: ["--fix"]
       - id: ruff-format
-
-  # Remove os outputs dos notebooks antes do commit
-  # (evita diffs gigantes e vazamento de dados sensíveis)
-  - repo: https://github.com/kynan/nbstripout
-    rev: 0.8.1
-    hooks:
-      - id: nbstripout

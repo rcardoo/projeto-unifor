@@ -1,0 +1,5 @@
+# Bases e derivados grandes vão para o Git LFS (o GitHub recusa arquivos acima de 100 MB no Git comum).
+data/raw/*.csv filter=lfs diff=lfs merge=lfs -text
+data/processed/202305-citibike-tripdata_*.csv filter=lfs diff=lfs merge=lfs -text
+data/processed/segmentos.csv filter=lfs diff=lfs merge=lfs -text
+models/referencia.csv filter=lfs diff=lfs merge=lfs -text
