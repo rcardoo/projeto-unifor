@@ -1,4 +1,4 @@
-# projeto
+# Tipos de uso da Citi Bike — maio de 2023
 
 Insira aqui uma introdução para que o leitor entenda o contexto e os problemas identificados. Tente apresentar uma justificativa para o projeto. É desejável que também se insira um [graphical abstract](https://www.elsevier.com/authors/tools-and-resources/visual-abstract).
 
@@ -60,8 +60,10 @@ uv add --group docs <pacote>
 A versão do Python utilizada está fixada em [`.python-version`](.python-version); o `uv` instala e usa essa versão automaticamente.
 
 ## Desenvolvedores
- - [Contribuidor 1](http://github.com/contribuidor_1)
- - [Contribuidor 2](http://github.com/contribuidor_2)
+ - José Ricardo Teixera Lages Sampaio (josericardo.barras18@gmail.com)
+ - Dalton Linconl Saraiva Damasceno Lima (daltonlinconl19@hotmail.com)
+ - Pablo Magalhães Holanda (pablomagalhes@gmail.com)
+ - Gustavo de Oliveira Rocha
 
 ## Organização de diretórios
 

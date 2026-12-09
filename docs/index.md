@@ -44,15 +44,19 @@ flowchart TD
     id1[Área de negócio] --o id2[Setor requisitante]
 ```
 
-| Nome                      | Cargo / Função | E-mail            |
-| :------------------------ | :------------- | :---------------- |
-| Especialista de negócio 1 | Função 1       | email@exemplo.com |
-| Especialista de negócio 2 | Função 2       | email@exemplo.com |
+| Área | Papel |
+| :--- | :---- |
+| Operações / Rebalanceamento (Citi Bike) | recebe o saldo de bicicletas por estação e horário |
+| Marketing / CRM (Citi Bike) | recebe as estações-alvo da campanha de assinatura |
+| Planejamento / Expansão (Citi Bike) | recebe o mapa de uso por região |
+
+Projeto acadêmico com dados públicos: as áreas acima são os destinatários das respostas, sem um solicitante nomeado.
 
 ### Dados da equipe técnica
 
-| Nome               | Cargo / Função        | E-mail            |
-| :----------------- | :-------------------- | :---------------- |
-| Membro da equipe 1 | Analista de Negócios  | email@exemplo.com |
-| Membro da equipe 2 | Engenheiro de Dados   | email@exemplo.com |
-| Membro da equipe 3 | Cientista de Dados    | email@exemplo.com |
+| Nome | Matrícula | Papel no projeto | E-mail |
+| :--- | :-------- | :--------------- | :----- |
+| José Ricardo Teixera Lages Sampaio | 2651200 | Exploração e tratamento dos dados | josericardo.barras18@gmail.com |
+| Gustavo de Oliveira Rocha | 2650874 | Exploração e tratamento dos dados | não informado |
+| Dalton Linconl Saraiva Damasceno Lima | 2650529 | Treinamento e avaliação do modelo | daltonlinconl19@hotmail.com |
+| Pablo Magalhães Holanda | 2650484 | Implementação | pablomagalhes@gmail.com |

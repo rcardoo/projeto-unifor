@@ -1,8 +1,8 @@
 [project]
 name = "projeto"
 version = "0.1.0"
-description = ""
-authors = []
+description = "Agrupamento das viagens da Citi Bike (NYC, 01 a 14/05/2023) em 8 tipos de uso, para orientar a redistribuição das bicicletas, a campanha de assinatura e a escolha de novas estações."
+authors = [{name = "José Ricardo Teixera Lages Sampaio", email = "josericardo.barras18@gmail.com"}, {name = "Dalton Linconl Saraiva Damasceno Lima", email = "daltonlinconl19@hotmail.com"}, {name = "Pablo Magalhães Holanda", email = "pablomagalhes@gmail.com"}, {name = "Gustavo de Oliveira Rocha"}]
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [

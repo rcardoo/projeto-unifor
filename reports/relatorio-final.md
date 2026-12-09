@@ -1,13 +1,13 @@
-<!-- Gerado pelo BEDA a partir de references/relatorio.json e das saídas dos notebooks · 498980e5adb1a29f -->
+<!-- Gerado pelo BEDA a partir de references/relatorio.json e das saídas dos notebooks · 25d4a896357133fa -->
 # Tipos de uso da Citi Bike — maio de 2023 — relatório final
 
-**Equipe Mobilidade** · CRISP-DM, fases 1 a 6 · semente 42
+**Equipe Mobilidade · José Ricardo Teixera Lages Sampaio, Gustavo de Oliveira Rocha, Dalton Linconl Saraiva Damasceno Lima e Pablo Magalhães Holanda** · CRISP-DM, fases 1 a 6 · semente 42
 
 > Todos os números deste relatório vêm das saídas dos notebooks 00 a 06 e dos arquivos que eles gravam (`models/selecionado.json`, `data/processed/segmentos.csv`, `reports/05-avaliacao.json`, `reports/06-implantacao.json`). O detalhe de cada fase está no site do projeto, em `docs/`.
 
 ## 1 · Sumário executivo
 
-* O agrupamento rodou sobre **994.371 registros**. O vencedor é **k-means com 8 segmentos**, com silhueta de 0,274.
+* 3 algoritmos de agrupamento foram comparados na mesma régua sobre **994.371 registros**. O vencedor é **k-means com 8 segmentos**, com silhueta de 0,274.
 * Um classificador atribui o segmento certo a **99,6%** dos registros novos, o que viabiliza usar o modelo com dados que chegam depois.
 * **O modelo foi aprovado para implantação**: todos os critérios críticos foram atendidos, e o menor segmento tem 8,9% da base.
 * **Há 8 tipos de uso**, e o que os separa é **quando** a viagem acontece (hora e dia útil × fim de semana) e **quão longa** ela é: quatro usos curtos (~1 km, 5–9 min) e dois deslocamentos longos (~3 km, 17–19 min) em dia útil; três usos de fim de semana, o mais distinto o passeio de 25 min e 3,3 km.
@@ -32,18 +32,19 @@ Os critérios de sucesso foram declarados no notebook 05 antes de o resultado se
 | 1 · Entendimento do negócio | Canvas do Problema com 3 perguntas SMART e critérios de sucesso | docs/pbl/canvas-do-problema.md · docs/criterios-sucesso.md |
 | 2 · Entendimento dos dados | Dicionário com o tipo de cada uma das 13 colunas (4 contínuas, 2 temporais, 1 nominal) e exploração no notebook 01 | docs/entendimento-dados.md · docs/analise-exploratoria.md |
 | 3 · Preparação dos dados | 1.000.000 → 994.371 registros; 5 variáveis no modelo (member_casual fora, como rótulo reservado) | docs/preparacao.md |
-| 4 · Modelagem | 1 algoritmo de 1 família, regra de admissão antes da silhueta; k-means com 8 segmentos; PCA e UMAP como leituras complementares | docs/modelagem.md |
+| 4 · Modelagem | 3 algoritmos de 3 famílias, regra de admissão antes da silhueta; k-means com 8 segmentos; PCA e UMAP como leituras complementares | docs/modelagem.md |
 | 5 · Avaliação | 8 de 8 critérios atendidos, todos os críticos; próxima ação: implantação | docs/avaliacao.md |
 | 6 · Implantação | Classificação de registros novos (notebook 06) e aplicação Streamlit sobre os artefatos do notebook; plano de entrada em produção em 3 janelas | docs/implementacao.md |
 
-Seis decisões de método sustentam o resto:
+Sete decisões de método sustentam o resto:
 
 1. **a coluna `member_casual` ficou fora do agrupamento.** Ela é retirada da matriz antes de qualquer algoritmo rodar, e só é lida para descrever os segmentos;
 2. **todos os algoritmos foram medidos na mesma régua**, a silhueta no mesmo espaço, e só depois de passar por uma regra de admissão declarada antes do resultado;
 3. **a decisão de implantar saiu de uma regra**, também declarada antes: um critério crítico reprovado basta para barrar.
 4. **a unidade de análise é a viagem** (`ride_id`), e o espaço do agrupamento tem só 5 colunas: hora em seno/cosseno (23h e 0h ficam vizinhas), fim de semana, e log de duração e de distância (as caudas longas não dominam a distância euclidiana);
 5. **a estação ficou fora do agrupamento de propósito:** o "onde" é lido depois, cruzando o segmento de cada viagem com as estações de saída e chegada, para os tipos valerem em qualquer estação, inclusive em uma nova;
-6. **a primeira iteração (mini batch k-means) foi reprovada** na estabilidade (ARI 0,548 < 0,80, critério crítico); a segunda, só k-means com k de 4 a 8, passou com ARI 0,923 sem mudar nenhum critério.
+6. **a primeira iteração (mini batch k-means) foi reprovada** na estabilidade (ARI 0,548 < 0,80, critério crítico); a segunda, só k-means com k de 4 a 8, passou com ARI 0,923 sem mudar nenhum critério;
+7. **o k-means venceu técnicas de outras famílias**: na terceira rodada, birch (hierárquica) e gaussian mixture (probabilística) varreram a mesma faixa de *k*, e a melhor silhueta de cada um ficou abaixo do k-means (birch 0,270 com o maior grupo em 26%; gaussian mixture 0,213, contra 0,274). O modelo vencedor saiu idêntico ao da segunda rodada.
 
 ## 4 · Resultados
 

@@ -71,8 +71,8 @@ Agrupamento (aprendizado não supervisionado): não há um rótulo a prever, e o
 
 ```mermaid
 flowchart LR
-    A["base preparada<br/>994.371 × 5"] --> B["varredura<br/>1 algoritmos, 10 configurações"]
-    B --> C["regra de admissão<br/>10 aprovadas"]
+    A["base preparada<br/>994.371 × 5"] --> B["varredura<br/>3 algoritmos, 35 configurações"]
+    B --> C["regra de admissão<br/>35 aprovadas"]
     C --> D["maior silhueta<br/>k-means, k = 8"]
     D --> E["perfil dos segmentos<br/>em unidades de negócio"]
 ```
@@ -84,8 +84,10 @@ Cada configuração da grade é treinada na **base completa** e rotula todos os 
 | Família | Algoritmos | O que é varrido |
 |:---|:---|:---|
 | Centroides | k-means | *k* e a inicialização |
+| Hierárquica | birch | *k* e o limiar |
+| Probabilística | gaussian mixture | número de componentes e tipo de covariância |
 
-Os algoritmos testam *k* ∈ {4, 5, 6, 7, 8}. São **10 configurações**, todas treinadas na base inteira e medidas pela silhueta euclidiana, calculada numa amostra fixa de 10.000 dos 994.371 registros.
+Os algoritmos testam *k* ∈ {4, 5, 6, 7, 8}. São **35 configurações**, todas treinadas na base inteira e medidas pela silhueta euclidiana, calculada numa amostra fixa de 10.000 dos 994.371 registros.
 
 ### A regra de admissão
 
@@ -119,6 +121,8 @@ A melhor configuração aprovada de cada algoritmo, em ordem de silhueta:
 | Algoritmo | Melhor configuração | Segmentos | Silhueta | Maior segmento | Ruído |
 |:---|:---|:-:|--:|--:|--:|
 | **k-means** | `init k-means++` | **8** | **0,274** | 16,5% | 0,0% |
+| birch | `threshold 2.0` | 7 | 0,270 | 26,3% | 0,0% |
+| gaussian mixture | `covariance_type diag` | 7 | 0,213 | 18,9% | 0,0% |
 
 ![Melhor silhueta por número de grupos](imagens/modelagem/cluster-silhueta-por-grupos.png)
 
@@ -152,6 +156,23 @@ Os segmentos do vencedor são nomeados de A em diante, da maior para a menor fat
 Registros com silhueta negativa — mais perto de outro segmento do que do próprio: 1,5%.
 
 ![Os segmentos no plano dos dois primeiros componentes](imagens/modelagem/cluster-segmentos.png)
+
+|  | Uso A | Uso B | Uso C | Uso D | Uso E | Uso F | Uso G | Uso H |
+|:---|--:|--:|--:|--:|--:|--:|--:|--:|
+| Registros | 120.054 | 164.466 | 150.552 | 110.796 | 98.764 | 160.869 | 88.701 | 100.169 |
+| % da base | 12,1% | 16,5% | 15,1% | 11,1% | 9,9% | 16,2% | 8,9% | 10,1% |
+| % member_casual = member | 91,5% | 86,1% | 85,6% | 81,5% | 79,1% | 77,9% | 74,5% | 60,3% |
+| member_casual (mais frequente) | member (92%) | member (86%) | member (86%) | member (81%) | member (79%) | member (78%) | member (74%) | member (60%) |
+| start_lat (mediana) | 40,74 | 40,74 | 40,74 | 40,74 | 40,74 | 40,74 | 40,74 | 40,74 |
+| start_lng (mediana) | -73,98 | -73,98 | -73,98 | -73,98 | -73,98 | -73,98 | -73,98 | -73,98 |
+| rideable_type (mais frequente) | classic_bike (63%) | classic_bike (58%) | classic_bike (62%) | classic_bike (52%) | classic_bike (67%) | classic_bike (51%) | classic_bike (63%) | classic_bike (58%) |
+| duracao_min (mediana) | 5,38 | 6,66 | 6,44 | 16,81 | 7,05 | 18,99 | 9,45 | 24,59 |
+| distancia_km (mediana) | 0,90 | 0,93 | 0,94 | 2,79 | 0,95 | 2,93 | 1,17 | 3,28 |
+| hora (mediana) | 8 | 15 | 19 | 9 | 12 | 17 | 18 | 14 |
+| fim_de_semana (mediana) | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 1 |
+| ida_e_volta (mediana) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| velocidade_kmh (mediana) | 10,39 | 9,19 | 9,49 | 10,78 | 9,03 | 10,12 | 8,61 | 8,87 |
+| Silhueta média | 0,370 | 0,249 | 0,270 | 0,265 | 0,281 | 0,279 | 0,225 | 0,251 |
 
 |  | Uso A | Uso B | Uso C | Uso D | Uso E | Uso F | Uso G | Uso H |
 |:---|--:|--:|--:|--:|--:|--:|--:|--:|

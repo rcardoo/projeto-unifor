@@ -3,7 +3,9 @@
   "descrever": "data/processed/202305-citibike-tripdata_1_tratado.csv",
   "remover": [],
   "algoritmos": [
-    "kmeans"
+    "kmeans",
+    "birch",
+    "gmm"
   ],
   "k": [
     4,

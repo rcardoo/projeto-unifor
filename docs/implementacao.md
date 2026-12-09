@@ -189,7 +189,7 @@ Pré-requisitos para abrir a janela 1:
 | Artefato | Local |
 |:---|:---|
 | Relatório final | `reports/relatorio-final.md` |
-| Apresentação | *a definir* |
+| Apresentação | `docs/apresentacoes/apresentacao-final.pdf` |
 | Aplicação | `src/deployment/app.py` (`uv run invoke app`) |
 | Registro da implantação | `reports/06-implantacao.json` |
 
@@ -201,7 +201,7 @@ Retrospectiva de fechamento — o que levar para o próximo projeto.
 - **O que poderia ter sido melhor** — juntar os dados de capacidade das docas desde o início; sem eles, a redistribuição ficou em saldo de viagens.
 - **O que fazer diferente** — tratar identificadores de alta cardinalidade como tais no dicionário desde o começo, e usar o mês inteiro antes de concluir sobre dias da semana.
 
-Depois do encerramento, a Equipe Mobilidade mantém o modelo e a regra de retreino; Operações e Marketing são os donos das ações. Os dados continuam vindo do portal público da Citi Bike (citibikenyc.com/system-data).
+Depois do encerramento, Pablo Magalhães Holanda mantém a aplicação e o repositório, e Dalton Linconl Saraiva Damasceno Lima mantém o modelo e a regra de retreino; Operações e Marketing são os donos das ações. Os dados continuam vindo do portal público da Citi Bike (citibikenyc.com/system-data).
 
 ## Reprodução
 

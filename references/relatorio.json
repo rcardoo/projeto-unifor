@@ -1,6 +1,6 @@
 {
   "titulo": "Tipos de uso da Citi Bike — maio de 2023",
-  "organizacao": "Equipe Mobilidade",
+  "organizacao": "Equipe Mobilidade · José Ricardo Teixera Lages Sampaio, Gustavo de Oliveira Rocha, Dalton Linconl Saraiva Damasceno Lima e Pablo Magalhães Holanda",
   "sumario": [
     "**Há 8 tipos de uso**, e o que os separa é **quando** a viagem acontece (hora e dia útil × fim de semana) e **quão longa** ela é: quatro usos curtos (~1 km, 5–9 min) e dois deslocamentos longos (~3 km, 17–19 min) em dia útil; três usos de fim de semana, o mais distinto o passeio de 25 min e 3,3 km.",
     "**Redistribuição:** no pico da manhã de dia útil, estações residenciais e de terminais (8 Ave & W 31 St, W 43 St & 10 Ave, FDR Drive & E 35 St) perdem 40–50 bicicletas por dia, e estações de escritório (E 47 St & Park Ave, 1 Ave & E 68 St) acumulam ~90; à tarde o fluxo se inverte, com Tribeca (North Moore St & Greenwich St, −112/dia) como o maior esvaziamento.",
@@ -15,7 +15,8 @@
     "**a decisão de implantar saiu de uma regra**, também declarada antes: um critério crítico reprovado basta para barrar.",
     "**a unidade de análise é a viagem** (`ride_id`), e o espaço do agrupamento tem só 5 colunas: hora em seno/cosseno (23h e 0h ficam vizinhas), fim de semana, e log de duração e de distância (as caudas longas não dominam a distância euclidiana);",
     "**a estação ficou fora do agrupamento de propósito:** o \"onde\" é lido depois, cruzando o segmento de cada viagem com as estações de saída e chegada, para os tipos valerem em qualquer estação, inclusive em uma nova;",
-    "**a primeira iteração (mini batch k-means) foi reprovada** na estabilidade (ARI 0,548 < 0,80, critério crítico); a segunda, só k-means com k de 4 a 8, passou com ARI 0,923 sem mudar nenhum critério."
+    "**a primeira iteração (mini batch k-means) foi reprovada** na estabilidade (ARI 0,548 < 0,80, critério crítico); a segunda, só k-means com k de 4 a 8, passou com ARI 0,923 sem mudar nenhum critério;",
+    "**o k-means venceu técnicas de outras famílias**: na terceira rodada, birch (hierárquica) e gaussian mixture (probabilística) varreram a mesma faixa de *k*, e a melhor silhueta de cada um ficou abaixo do k-means (birch 0,270 com o maior grupo em 26%; gaussian mixture 0,213, contra 0,274). O modelo vencedor saiu idêntico ao da segunda rodada."
   ],
   "segmentos": {
     "Uso A": "**Curta da manhã, dia útil** (12,1%). Pico às 8h, 5,4 min, 0,9 km, 91,5% membros: a última milha até o trabalho.",

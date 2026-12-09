@@ -1,5 +1,5 @@
-site_name: projeto
-site_description: ""
+site_name: Tipos de uso da Citi Bike — maio de 2023
+site_description: Agrupamento das viagens da Citi Bike (NYC, 01 a 14/05/2023) em 8 tipos de uso, para orientar a redistribuição das bicicletas, a campanha de assinatura e a escolha de novas estações.
 site_url: https://github.com/rcardoo/projeto-unifor
 repo_url: https://github.com/rcardoo/projeto-unifor
 repo_name: projeto-unifor

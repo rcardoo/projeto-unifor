@@ -167,7 +167,7 @@ Decisão sobre o destino do projeto, com base nas duas seções anteriores.
 
 | Ação | Responsável | Prazo |
 |:---|:---|:---|
-| Expor o classificador para atribuir registros novos, publicar um plano de ação por segmento e agendar o re-treino | *a definir* | *a definir* |
+| Expor o classificador para atribuir registros novos, publicar um plano de ação por segmento e agendar o re-treino | Pablo Magalhães Holanda (aplicação e entrega) · Dalton Linconl Saraiva Damasceno Lima (re-treino) | aplicação e plano por segmento: 07/12/2026 (feito) · re-treino: semestral, o próximo em 06/2027 |
 
 ### A regra da próxima ação
 

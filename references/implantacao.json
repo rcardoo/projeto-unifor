@@ -145,7 +145,7 @@
     "ari_baixo": 0.75
   },
   "relatorio": "reports/relatorio-final.md",
-  "apresentacao": "",
+  "apresentacao": "docs/apresentacoes/apresentacao-final.pdf",
   "app": {
     "gerar": true,
     "titulo": "Tipos de uso da Citi Bike"
